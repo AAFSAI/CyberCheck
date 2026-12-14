@@ -9,10 +9,11 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.1.0";
+  var VERSION = "0.2.0";
   var STORE_KEY = "cybercheck.v1";
   var CC = window.CC;
   var app = document.getElementById("app");
+  var embedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
   document.getElementById("app-version").textContent = VERSION;
 
   // ---------------------------------------------------------------- state
@@ -346,7 +347,8 @@
         el("button", { class: "btn", onclick: function () { state.screen = "level"; save(); route(); } }, ["Change level"]),
         el("button", { class: "btn", onclick: function () { state.screen = "q"; state.q = 0; save(); route(); } }, ["Edit answers"]),
         el("button", { class: "btn danger", onclick: resetAll }, ["Start over"])
-      ])
+      ]),
+      embedded ? el("p", { class: "small muted no-print", text: "You're viewing CyberCheck inside another page, which may block printing and file downloads. To use them, open CyberCheck in its own browser tab or from the downloaded file." }) : null
     ]);
 
     var summary = el("section", { class: "card summary" }, [
@@ -427,7 +429,7 @@
     if (!app.querySelector(".confirm-reset")) {
       var bar = el("div", { class: "callout warn confirm-reset" }, [
         "This clears your answers and ticks from this browser. ",
-        el("button", { class: "btn danger", onclick: function () { localStorage.removeItem(STORE_KEY); state = freshState(); route(); } }, ["Yes, start over"]),
+        el("button", { class: "btn danger", onclick: function () { try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ } state = freshState(); route(); } }, ["Yes, start over"]),
         " ",
         el("button", { class: "btn", onclick: function () { bar.remove(); } }, ["Cancel"])
       ]);

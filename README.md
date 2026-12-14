@@ -9,7 +9,7 @@ CyberCheck asks about 15 short questions, works out how comfortable you are with
 | Field | Value |
 |---|---|
 | Document ID | RMAT-CYB-UM-001 (proposed) |
-| Version | 0.1 · December 2026 |
+| Version | 0.2 · December 2026 |
 | Date | 14 December 2026 |
 | Status | Phase 1 first working version; links checked against cyber.gov.au, business.gov.au and vendor pages as at 14 December 2026 |
 | Owner | RMAT |
@@ -89,8 +89,9 @@ Starters whose business would benefit from a more technical checklist can select
 
 ## 4. Running or hosting it yourself
 
-CyberCheck is a static web page with no server, build step or database.
+CyberCheck is a static web page with no server, build step or database. **Business users never need GitHub:** see [docs/SHARING.md](docs/SHARING.md) for the plain-English options.
 
+- **One file to share:** `dist/cybercheck.html` holds the whole wizard. Email it or share it from cloud storage; users double-click it and it opens in their browser, offline. Rebuild it after any change with `node tools/build-single-file.mjs`.
 - **On your own computer:** download the repository (Code, then Download ZIP), unzip it, and open `index.html` in a browser. It works offline.
 - **Free hosting with GitHub Pages:** in the repository go to Settings, then Pages, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
 - **Any web server:** copy the files as they are. No configuration is needed.
@@ -109,6 +110,8 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 | `data/tools.js` | Free tool directory by area and level |
 | `data/links.js` | Every external link, with its owner and last-checked date |
 | `tools/check-links.mjs` | Link checker |
+| `tools/build-single-file.mjs` | Builds `dist/cybercheck.html`, the one-file version for sharing |
+| `docs/SHARING.md` | How to give CyberCheck to business users |
 
 **Level:** five "about you" questions each score one point for **Yes**. 0 to 1 is Starter, 2 to 3 is Confident, 4 to 5 is Technical.
 
@@ -134,9 +137,10 @@ Checklists and links are plain data files, so you can suggest changes without to
 
 | Version | Date | Author | Summary |
 |---|---|---|---|
+| 0.2 | 14 December 2026 | RMAT | Added the single-file version (`dist/cybercheck.html`) and plain-English sharing guide for non-technical users |
 | 0.1 | 14 December 2026 | RMAT | First working version of the Phase 1 wizard: level questions, nine checklists, Essential Eight progress, tool directory, print and calendar reminder |
 
 ---
 
 © 2026 Remote and Mobile Applications Technologies Pty Ltd. Released under the GNU AGPL-3.0.
-CyberCheck — Version 0.1
+CyberCheck — Version 0.2

@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<!--
+  CyberCheck: a free cyber security self-help wizard for Australian small and medium businesses.
+  Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
+
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU Affero General Public License as published by the Free Software Foundation, version 3.
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+  even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the LICENSE file.
+  Source code: https://github.com/AAFSAI/CyberCheck
+-->
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Free, private, step-by-step cyber security self-check for Australian small and medium businesses.">
+  <title>CyberCheck: free cyber security self-check for Australian businesses</title>
+  <style>
+/*
+ * CyberCheck styles. RMAT palette: Navy #1F3A5F, Blue #2E6FA7, Teal #2E8B8B,
+ * Amber #D97B29 (accent), Grey #6B7280, body text #333333.
+ * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+:root {
+  --navy: #1F3A5F; --blue: #2E6FA7; --teal: #2E8B8B; --amber: #D97B29; --grey: #6B7280;
+  --text: #333333; --bg: #F4F6F9; --card: #FFFFFF; --line: #D9DEE5;
+  --ok: #2E7D4F; --okbg: #E5F3EA; --progbg: #FDF0E3; --nonebg: #EEF0F3; --red: #B42318; --redbg: #FDECEA;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.55 Calibri, Carlito, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+h1, h2, h3 { font-family: Cambria, Caladea, Georgia, "Times New Roman", serif; color: var(--navy); line-height: 1.25; }
+h1 { font-size: 1.75rem; margin: .2em 0 .5em; }
+h2 { font-size: 1.35rem; margin: 0 0 .6em; }
+h3 { font-size: 1.1rem; margin: 1em 0 .4em; }
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 18px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 10px; top: 10px; background: #fff; padding: 8px; z-index: 10; }
+.small { font-size: .88rem; }
+.muted { color: var(--grey); }
+
+.site-header { background: var(--navy); color: #fff; padding: 14px 0; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand-mark { background: var(--teal); color: #fff; width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; font-size: 24px; font-weight: bold; }
+.brand-name { font-family: Cambria, Georgia, serif; font-size: 1.4rem; font-weight: bold; }
+.brand-tag { font-size: .9rem; opacity: .85; }
+.hotline { font-size: .95rem; }
+.hotline a { color: #fff; }
+
+main { padding: 24px 0 40px; outline: none; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 18px; }
+.hero .lead { font-size: 1.1rem; }
+.ticks { padding-left: 0; list-style: none; }
+.ticks li { padding-left: 1.6em; position: relative; margin: .3em 0; }
+.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: bold; }
+.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--teal); font-weight: bold; }
+
+.btn { font: inherit; font-size: 1rem; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
+.btn:hover { border-color: var(--blue); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.primary:hover { background: var(--navy); }
+.btn.primary[disabled] { opacity: .5; cursor: not-allowed; }
+.btn.danger { color: var(--red); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+.progress, .overall { height: 8px; background: #E3E8EF; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+.progress .bar, .overall .bar { height: 100%; background: var(--teal); transition: width .2s; }
+
+.options { display: grid; gap: 10px; margin-top: 14px; }
+.option { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: #fff; }
+.option:hover { border-color: var(--blue); }
+.option.selected { border-color: var(--blue); background: #EEF4FB; }
+.option input { width: 20px; height: 20px; accent-color: var(--blue); flex: none; }
+
+.level-picker { display: grid; gap: 10px; margin: 14px 0; }
+.level-opt { display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.level-opt.selected { border-color: var(--teal); background: #EAF5F5; }
+.level-opt input { grid-row: span 2; width: 20px; height: 20px; accent-color: var(--teal); }
+.level-name { font-weight: bold; color: var(--navy); }
+.level-blurb { color: var(--text); font-size: .95rem; }
+
+.urgent { border: 2px solid var(--red); background: var(--redbg); }
+.urgent h2 { color: var(--red); }
+.callout { padding: 12px 14px; border-radius: 8px; margin: 12px 0; }
+.callout.warn { background: var(--progbg); border-left: 4px solid var(--amber); }
+
+.five li { margin: .45em 0; }
+.cl-progress { list-style: none; padding: 0; margin: 0; }
+.cl-progress li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.status { align-self: center; flex: none; font-size: .85rem; padding: 2px 10px; border-radius: 99px; white-space: nowrap; }
+.st-none { background: var(--nonebg); color: var(--grey); }
+.st-prog { background: var(--progbg); color: #8A4A12; }
+.st-done { background: var(--okbg); color: var(--ok); }
+
+.e8table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.e8table th, .e8table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.e8table th { color: var(--navy); }
+
+details.checklist summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; list-style: none; }
+details.checklist summary::-webkit-details-marker { display: none; }
+details.checklist summary::before { content: "▸"; color: var(--teal); margin-right: 6px; }
+details.checklist[open] summary::before { content: "▾"; }
+.cl-title { font-family: Cambria, Georgia, serif; font-size: 1.25rem; color: var(--navy); font-weight: bold; flex: 1; }
+.items { list-style: none; padding: 0; margin: 0; }
+.item { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); }
+.item input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--teal); }
+.item-title { font-weight: bold; color: var(--navy); cursor: pointer; }
+.item.done .item-title { text-decoration: line-through; color: var(--grey); }
+.item p { margin: .35em 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.tag { font-size: .8rem; background: var(--nonebg); padding: 2px 8px; border-radius: 6px; }
+.tag.e8 { background: #E6EEF7; color: var(--navy); }
+.tag.pri { background: var(--progbg); color: #8A4A12; font-weight: bold; }
+.tag.warn { background: var(--progbg); color: #8A4A12; margin-left: 6px; }
+.links { margin: .3em 0; padding-left: 1.2em; }
+.links li { margin: .2em 0; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px; }
+
+.site-footer { background: #fff; border-top: 1px solid var(--line); padding: 18px 0 28px; font-size: .92rem; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .card { padding: 18px 16px; }
+  h1 { font-size: 1.45rem; }
+}
+
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .no-print, .site-header .hotline, .skip, .actions { display: none !important; }
+  .site-header { background: #fff; color: var(--navy); border-bottom: 2px solid var(--navy); }
+  .card { border: none; padding: 8px 0; break-inside: auto; }
+  details.checklist summary::before { content: ""; }
+  .item { break-inside: avoid; }
+  a { color: var(--text); text-decoration: none; }
+  .links a::after { content: " (" attr(href) ")"; font-size: 9pt; color: var(--grey); word-break: break-all; }
+  .summary { break-after: page; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <div>
+          <div class="brand-name">CyberCheck</div>
+          <div class="brand-tag">Free cyber security self-check for Australian businesses</div>
+        </div>
+      </div>
+      <div class="hotline no-print">Under attack? Call <a href="tel:1300292371"><strong>1300 CYBER1</strong></a> (24/7)</div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript>
+      <div class="card">
+        <h1>CyberCheck needs JavaScript</h1>
+        <p>Please turn on JavaScript. Nothing you enter leaves your computer: the wizard runs entirely in your browser.</p>
+      </div>
+    </noscript>
+    <div id="app" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>General guidance only.</strong> CyberCheck is a self-help guide, not a certified Essential Eight assessment,
+        penetration test or professional advice. Your answers stay in this browser; nothing is sent anywhere.</p>
+      <p>Need help now? Australian Cyber Security Hotline <a href="tel:1300292371">1300 CYBER1 (1300 292 371)</a>, 24/7 ·
+        <a href="https://www.cyber.gov.au/guidance/help-during-a-cybercrime" target="_blank" rel="noopener noreferrer">Report a cybercrime (ReportCyber)</a> ·
+        <a href="https://www.scamwatch.gov.au" target="_blank" rel="noopener noreferrer">Scamwatch</a></p>
+      <p class="small">© 2026 Remote and Mobile Applications Technologies Pty Ltd. Free and open source under the
+        <a href="https://github.com/AAFSAI/CyberCheck/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPL-3.0</a>. <a href="https://github.com/AAFSAI/CyberCheck" target="_blank" rel="noopener noreferrer">Source code</a>.
+        Links last checked <span id="checked-date">14 December 2026</span>. Version <span id="app-version"></span>.</p>
+    </div>
+  </footer>
+
+  <script>
+/* data/links.js */
+/*
+ * CyberCheck: link registry.
+ * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Every external link the wizard shows lives here, so the link checker
+ * (tools/check-links.mjs) can test them all in one place.
+ * "checked" is the date a person last confirmed the page is official,
+ * live and still free. Update it whenever you re-check a link.
+ */
+window.CC = window.CC || {};
+
+window.CC.LINKS = {
+  // ---- Australian Government (ASD / ACSC, business.gov.au, ACCC, OAIC) ----
+  healthCheck: {
+    title: "Cyber Health Check (Australian Government, 5 minutes, anonymous)",
+    url: "https://www.cyber.gov.au/cyberhealthcheck",
+    owner: "Australian Government", checked: "2026-12-14"
+  },
+  sbHandbook: {
+    title: "Small business cyber security handbook (ASD)",
+    url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  sbAccounts: {
+    title: "Handbook: securing accounts and identities (ASD)",
+    url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/securing-accounts-and-identities",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  sbDevices: {
+    title: "Handbook: protecting devices, systems and networks (ASD)",
+    url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/protecting-devices-systems-and-networks",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  sbThreats: {
+    title: "Handbook: common cyber threats to small businesses (ASD)",
+    url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/common-cyber-threats-to-small-businesses",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  sbData: {
+    title: "Handbook: protecting business and customer data (ASD)",
+    url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/protecting-business-customer-data",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  sbStaff: {
+    title: "Handbook: educate staff on good cyber security practices (ASD)",
+    url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/educate-staff-on-good-cyber-security-practices",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  sbAI: {
+    title: "Handbook: using AI securely and spotting AI-enabled scams (ASD)",
+    url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/using-ai-securely-in-your-business",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  howTo: {
+    title: "Step-by-step how-to guides for Apple, Google and Microsoft devices (ASD)",
+    url: "https://www.cyber.gov.au/guidance/how-to-guides-for-small-business",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  e8: {
+    title: "Essential Eight explained (ASD)",
+    url: "https://www.cyber.gov.au/publication/essential-eight-explained",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  aiSmall: {
+    title: "Defending against AI-enabled cyber attacks: guidance for small businesses (ASD, July 2026)",
+    url: "https://www.cyber.gov.au/publication/defending-against-ai-enabled-cyber-attacks-guidance-for-small-businesses",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  aiMedium: {
+    title: "Defending against AI-enabled cyber attacks: guidance for medium-sized businesses (ASD, July 2026)",
+    url: "https://www.cyber.gov.au/publication/defending-against-ai-enabled-cyber-attacks-guidance-for-medium-sized-businesses",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  helpCybercrime: {
+    title: "Help during a cybercrime, including ReportCyber (ASD)",
+    url: "https://www.cyber.gov.au/guidance/help-during-a-cybercrime",
+    owner: "ASD", checked: "2026-12-14"
+  },
+  sbcrs: {
+    title: "Small Business Cyber Resilience Service, free for 19 staff or fewer (business.gov.au)",
+    url: "https://business.gov.au/expertise-and-advice/small-business-cyber-resilience-service",
+    owner: "Australian Government", checked: "2026-12-14"
+  },
+  idcareSmallBiz: {
+    title: "IDCARE small business support form",
+    url: "https://idcare.org/smallbusiness",
+    owner: "IDCARE (not-for-profit)", checked: "2026-12-14"
+  },
+  scamwatch: {
+    title: "Scamwatch: report and learn about scams (ACCC)",
+    url: "https://www.scamwatch.gov.au",
+    owner: "ACCC", checked: "2026-12-14"
+  },
+  oaicNdb: {
+    title: "Notifiable Data Breaches scheme (OAIC)",
+    url: "https://www.oaic.gov.au/privacy/notifiable-data-breaches",
+    owner: "OAIC", checked: "2026-12-14"
+  },
+
+  // ---- Free online checkers (browser only) ----
+  hibp: {
+    title: "Have I Been Pwned: check if an email address was in a data breach",
+    url: "https://haveibeenpwned.com",
+    owner: "Troy Hunt", checked: "2026-12-14"
+  },
+  hibpDomain: {
+    title: "Have I Been Pwned domain search (free for small domains; verify you own the domain)",
+    url: "https://haveibeenpwned.com/DomainSearch",
+    owner: "Troy Hunt", checked: "2026-12-14"
+  },
+  internetNl: {
+    title: "Internet.nl: free website and email standards test (SPF, DKIM, DMARC, HTTPS)",
+    url: "https://internet.nl",
+    owner: "Dutch Internet Standards Platform (non-commercial)", checked: "2026-12-14"
+  },
+  sslLabs: {
+    title: "SSL Labs server test: check your website's HTTPS set-up",
+    url: "https://www.ssllabs.com/ssltest/",
+    owner: "Qualys (free service)", checked: "2026-12-14"
+  },
+  observatory: {
+    title: "MDN HTTP Observatory: check your website's security headers",
+    url: "https://developer.mozilla.org/en-US/observatory",
+    owner: "Mozilla", checked: "2026-12-14"
+  },
+
+  // ---- Vendor guidance (admin consoles) ----
+  msSecurityDefaults: {
+    title: "Microsoft: security defaults (turns on MFA for everyone in Microsoft 365)",
+    url: "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+    owner: "Microsoft", checked: "2026-12-14"
+  },
+  msSecureScore: {
+    title: "Microsoft Secure Score (free in every Microsoft 365 tenant)",
+    url: "https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score",
+    owner: "Microsoft", checked: "2026-12-14"
+  },
+  msDmarc: {
+    title: "Microsoft: set up DMARC for Microsoft 365 domains",
+    url: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure",
+    owner: "Microsoft", checked: "2026-12-14"
+  },
+  gws2sv: {
+    title: "Google Workspace: deploy 2-Step Verification",
+    url: "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+    owner: "Google", checked: "2026-12-14"
+  },
+  gwsChecklist: {
+    title: "Google Workspace security checklist for small businesses (1 to 100 users)",
+    url: "https://knowledge.workspace.google.com/admin/security/security-checklist-for-small-businesses-1-100-users",
+    owner: "Google", checked: "2026-12-14"
+  },
+  gwsDmarc: {
+    title: "Google Workspace: set up DMARC",
+    url: "https://knowledge.workspace.google.com/admin/security/set-up-dmarc",
+    owner: "Google", checked: "2026-12-14"
+  },
+
+  // ---- Free password managers (examples, not endorsements) ----
+  bitwarden: {
+    title: "Bitwarden (open-source password manager, free plan)",
+    url: "https://bitwarden.com",
+    owner: "Bitwarden", checked: "2026-12-14"
+  },
+  keepassxc: {
+    title: "KeePassXC (open-source, offline password manager)",
+    url: "https://keepassxc.org",
+    owner: "KeePassXC team", checked: "2026-12-14"
+  },
+
+  // ---- Open-source tools for the Technical level ----
+  scubaGear: {
+    title: "ScubaGear: checks Microsoft 365 settings against CISA baselines (PowerShell)",
+    url: "https://github.com/cisagov/ScubaGear",
+    owner: "CISA (US)", checked: "2026-12-14"
+  },
+  scubaGoggles: {
+    title: "ScubaGoggles: checks Google Workspace settings against CISA baselines",
+    url: "https://github.com/cisagov/ScubaGoggles",
+    owner: "CISA (US)", checked: "2026-12-14"
+  },
+  maester: {
+    title: "Maester: 200+ automated Microsoft 365 and Entra security tests",
+    url: "https://maester.dev",
+    owner: "Community project", checked: "2026-12-14"
+  },
+  checkdmarc: {
+    title: "checkdmarc: command-line SPF and DMARC checker",
+    url: "https://github.com/domainaware/checkdmarc",
+    owner: "Community project", checked: "2026-12-14"
+  },
+  testssl: {
+    title: "testssl.sh: detailed HTTPS / TLS checker for your own servers",
+    url: "https://testssl.sh",
+    owner: "Community project", checked: "2026-12-14"
+  },
+  wpscan: {
+    title: "WPScan: WordPress vulnerability scanner (your own sites only)",
+    url: "https://github.com/wpscanteam/wpscan",
+    owner: "WPScan team", checked: "2026-12-14"
+  },
+  nuclei: {
+    title: "Nuclei: template-based vulnerability scanner (your own systems only)",
+    url: "https://github.com/projectdiscovery/nuclei",
+    owner: "ProjectDiscovery", checked: "2026-12-14"
+  },
+  nmap: {
+    title: "Nmap: network discovery and port scanner (your own network only)",
+    url: "https://nmap.org",
+    owner: "Nmap project", checked: "2026-12-14"
+  },
+  greenbone: {
+    title: "Greenbone Community Edition (OpenVAS): vulnerability scanner",
+    url: "https://greenbone.github.io/docs/latest/",
+    owner: "Greenbone", checked: "2026-12-14"
+  },
+  hardeningKitty: {
+    title: "HardeningKitty: checks Windows settings against hardening lists",
+    url: "https://github.com/scipag/HardeningKitty",
+    owner: "Community project", checked: "2026-12-14"
+  },
+  e8mate: {
+    title: "e8mate: open-source Essential Eight ML1 checks for Windows (early release)",
+    url: "https://github.com/boonchuan/e8mate",
+    owner: "Community project", checked: "2026-12-14"
+  }
+};
+
+</script>
+  <script>
+/* data/questions.js */
+/*
+ * CyberCheck: wizard questions.
+ * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Two groups: "level" questions place the user as Starter, Confident or
+ * Technical; "business" questions decide which checklists apply.
+ * type: "single" (one answer) or "multi" (tick all that apply).
+ */
+window.CC = window.CC || {};
+
+window.CC.LEVELS = {
+  starter: {
+    name: "Starter",
+    blurb: "You use computers every day but have not changed security settings. Your plan uses short steps, browser-only tools, and questions to ask your IT provider."
+  },
+  confident: {
+    name: "Confident",
+    blurb: "You can sign in to an admin page and follow step-by-step guides. Your plan adds admin-console checklists and free online checkers."
+  },
+  technical: {
+    name: "Technical",
+    blurb: "You are happy to install software and read technical output. Your plan adds open-source tools, with safe-use notes."
+  }
+};
+
+window.CC.QUESTIONS = [
+  // ---------- Step 1: about you (sets the level) ----------
+  {
+    id: "incident", group: "start", type: "single",
+    text: "First, are you dealing with a suspected cyber attack, hacked account or scam right now?",
+    options: [
+      { v: "yes", label: "Yes, something is happening now" },
+      { v: "no", label: "No" }
+    ]
+  },
+  {
+    id: "lvAdmin", group: "level", type: "single", score: true,
+    text: "Have you ever signed in to the admin page of Microsoft 365, Google Workspace or your website host?",
+    help: "Not your own mailbox: the page where you add users or change settings for the whole business.",
+    options: [{ v: "yes", label: "Yes" }, { v: "no", label: "No" }, { v: "unsure", label: "Not sure" }]
+  },
+  {
+    id: "lvRouter", group: "level", type: "single", score: true,
+    text: "Have you ever changed a setting on your office router or Wi-Fi, other than the Wi-Fi password?",
+    options: [{ v: "yes", label: "Yes" }, { v: "no", label: "No" }, { v: "unsure", label: "Not sure" }]
+  },
+  {
+    id: "lvDns", group: "level", type: "single", score: true,
+    text: "Could you add a DNS record for your business domain if a guide told you how?",
+    help: "DNS records are settings at your domain registrar (for example the company you bought yourbusiness.com.au from).",
+    options: [{ v: "yes", label: "Yes" }, { v: "no", label: "No" }, { v: "unsure", label: "Not sure what that is" }]
+  },
+  {
+    id: "lvCli", group: "level", type: "single", score: true,
+    text: "Have you installed or run software from a command line, such as Terminal or PowerShell?",
+    options: [{ v: "yes", label: "Yes" }, { v: "no", label: "No" }]
+  },
+  {
+    id: "lvReport", group: "level", type: "single", score: true,
+    text: "Would you be comfortable reading a technical report, such as a list of open network ports?",
+    options: [{ v: "yes", label: "Yes" }, { v: "no", label: "No" }, { v: "unsure", label: "Maybe, with help" }]
+  },
+
+  // ---------- Step 2: about your business ----------
+  {
+    id: "staff", group: "business", type: "single",
+    text: "How many people work in the business, including you?",
+    options: [
+      { v: "1-4", label: "1 to 4" },
+      { v: "5-19", label: "5 to 19" },
+      { v: "20-49", label: "20 to 49" },
+      { v: "50-200", label: "50 to 200" },
+      { v: "200+", label: "More than 200" }
+    ]
+  },
+  {
+    id: "platform", group: "business", type: "single",
+    text: "Which email and office system does the business use?",
+    options: [
+      { v: "m365", label: "Microsoft 365 (Outlook, Teams)" },
+      { v: "google", label: "Google Workspace (Gmail with our own domain)" },
+      { v: "other", label: "Something else, or personal Gmail / Outlook.com accounts" },
+      { v: "unsure", label: "Not sure" }
+    ]
+  },
+  {
+    id: "domain", group: "business", type: "single",
+    text: "Do you send email from your own domain (for example you@yourbusiness.com.au)?",
+    options: [{ v: "yes", label: "Yes" }, { v: "no", label: "No" }, { v: "unsure", label: "Not sure" }]
+  },
+  {
+    id: "website", group: "business", type: "single",
+    text: "Does the business have a website?",
+    options: [
+      { v: "none", label: "No website" },
+      { v: "builder", label: "Yes, on a website builder (Wix, Squarespace, Shopify and similar)" },
+      { v: "wordpress", label: "Yes, a WordPress site" },
+      { v: "custom", label: "Yes, custom built or I'm not sure what it runs on" }
+    ]
+  },
+  {
+    id: "shop", group: "business", type: "single",
+    text: "Do customers buy or pay online through your website?",
+    showIf: function (a) { return a.website && a.website !== "none"; },
+    options: [{ v: "yes", label: "Yes" }, { v: "no", label: "No" }]
+  },
+  {
+    id: "it", group: "business", type: "single",
+    text: "Who looks after IT?",
+    options: [
+      { v: "me", label: "Me" },
+      { v: "staff", label: "Someone on staff" },
+      { v: "provider", label: "An outside IT provider (MSP)" },
+      { v: "nobody", label: "Nobody really" }
+    ]
+  },
+  {
+    id: "devices", group: "business", type: "multi",
+    text: "What devices are used for work? Tick all that apply.",
+    options: [
+      { v: "windows", label: "Windows PCs or laptops" },
+      { v: "mac", label: "Macs" },
+      { v: "mobile", label: "Phones or tablets" },
+      { v: "byod", label: "Staff use their own personal devices" }
+    ]
+  },
+  {
+    id: "network", group: "business", type: "multi",
+    text: "Which of these do you have? Tick all that apply.",
+    options: [
+      { v: "wifi", label: "Office Wi-Fi or router we manage" },
+      { v: "server", label: "A server or NAS in the office" },
+      { v: "remote", label: "Remote access into the office (VPN or remote desktop)" },
+      { v: "none", label: "None of these" }
+    ]
+  },
+  {
+    id: "data", group: "business", type: "multi",
+    text: "What sensitive information does the business hold? Tick all that apply.",
+    options: [
+      { v: "personal", label: "Customer personal details (names, addresses, ID documents)" },
+      { v: "health", label: "Health information" },
+      { v: "cards", label: "Card payments (taken by us or our website)" },
+      { v: "none", label: "None of these" }
+    ]
+  },
+  {
+    id: "mfa", group: "business", type: "single",
+    text: "Do all staff need a code or app approval as well as a password to get into email?",
+    help: "This is called multi-factor authentication (MFA).",
+    options: [
+      { v: "all", label: "Yes, everyone" },
+      { v: "some", label: "Some people" },
+      { v: "none", label: "No" },
+      { v: "unsure", label: "Not sure" }
+    ]
+  },
+  {
+    id: "backups", group: "business", type: "single",
+    text: "Do you back up your important files and have you tested getting them back?",
+    options: [
+      { v: "tested", label: "Yes, and we've tested a restore" },
+      { v: "untested", label: "We back up but have never tested a restore" },
+      { v: "none", label: "No, or not sure" }
+    ]
+  }
+];
+
+</script>
+  <script>
+/* data/checklists.js */
+/*
+ * CyberCheck: the nine Phase 1 checklists (outline v0.3, section 8).
+ * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Plain data so partners and the community can propose changes without
+ * touching app code. Each checklist:
+ *   id, title, intro, levels (who sees it by default), when(answers) optional
+ * Each item:
+ *   id         stable id (used to save progress; never reuse or renumber)
+ *   title      what to do, as an instruction
+ *   why        one sentence on why it matters
+ *   how        string, or { starter, confident, technical } for level-specific steps
+ *   time       rough effort ("15 min", "1 hour", "half a day", "project")
+ *   who        who usually does it
+ *   e8         Essential Eight strategy key, if it maps to one (see E8 below)
+ *   priority   1 = do first, 2 = soon, 3 = when you can
+ *   links      ids from data/links.js
+ *   levels     optional: only show at these levels
+ *   when       optional: function(answers) -> true to show
+ */
+window.CC = window.CC || {};
+
+(function () {
+  // Small helpers for "when" conditions.
+  function has(a, key, v) { return Array.isArray(a[key]) && a[key].indexOf(v) !== -1; }
+  function is(a, key, v) { return a[key] === v; }
+  function ownDomain(a) { return a.domain === "yes" || a.platform === "m365" || a.platform === "google"; }
+  function hasSite(a) { return a.website && a.website !== "none"; }
+  function bigger(a) { return a.staff === "20-49" || a.staff === "50-200" || a.staff === "200+"; }
+
+  window.CC.E8 = {
+    patchApps: "Patch applications",
+    patchOS: "Patch operating systems",
+    mfa: "Multi-factor authentication",
+    admin: "Restrict administrative privileges",
+    appControl: "Application control",
+    macros: "Restrict Microsoft Office macros",
+    hardening: "User application hardening",
+    backups: "Regular backups"
+  };
+
+  window.CC.CHECKLISTS = [
+    // =====================================================================
+    {
+      id: "quick", title: "Quick wins in one day",
+      intro: "The handful of steps that stop most attacks on small businesses. Start here, whatever your level.",
+      levels: ["starter", "confident", "technical"],
+      items: [
+        {
+          id: "q-healthcheck", title: "Take the government's 5-minute Cyber Health Check",
+          why: "It gives you a baseline score you can compare against in three months.",
+          how: "Answer the questions honestly. It is anonymous. Save or screenshot your result.",
+          time: "5 min", who: "You", priority: 1, links: ["healthCheck"]
+        },
+        {
+          id: "q-mfa-email", title: "Turn on multi-factor authentication (MFA) for every email account",
+          why: "Stolen passwords are the most common way in. MFA stops most of these attacks even when the password is known.",
+          how: {
+            starter: "Ask your IT provider to switch MFA on for everyone, or follow the how-to guide for your system. Use an authenticator app rather than text messages where you can.",
+            confident: "Microsoft 365: turn on security defaults or Conditional Access. Google Workspace: enforce 2-Step Verification. Check that no account is left out, including shared mailboxes people sign in to.",
+            technical: "Enforce MFA tenant-wide (security defaults or Conditional Access / enforced 2SV), block legacy authentication, and prefer phishing-resistant methods (passkeys, FIDO2) for admins."
+          },
+          time: "1 hour", who: "You or your IT provider", e8: "mfa", priority: 1,
+          links: ["sbAccounts", "msSecurityDefaults", "gws2sv"]
+        },
+        {
+          id: "q-mfa-other", title: "Turn on MFA for banking, accounting software, cloud storage and social media",
+          why: "These accounts hold money and data, and attackers target them next after email.",
+          how: "Go to the security settings of each service and turn on two-step or multi-factor sign-in. Start with banking and accounting.",
+          time: "30 min", who: "You", e8: "mfa", priority: 1, links: ["sbAccounts"]
+        },
+        {
+          id: "q-updates", title: "Turn on automatic updates on every computer, phone and tablet",
+          why: "AI tools let attackers find and use known weaknesses within days of a fix being released.",
+          how: "Turn on automatic updates for the operating system, web browsers and apps. Restart devices at least weekly so updates install.",
+          time: "30 min", who: "You or your IT provider", e8: "patchOS", priority: 1, links: ["howTo", "sbDevices"]
+        },
+        {
+          id: "q-old-devices", title: "Find and replace devices that no longer get security updates",
+          why: "Unsupported systems (for example Windows 10 without paid extended updates) stay open to every new attack.",
+          how: "List each device and its operating system version. Anything the maker no longer updates should be upgraded or replaced.",
+          time: "1 hour", who: "You or your IT provider", e8: "patchOS", priority: 2, links: ["sbDevices"]
+        },
+        {
+          id: "q-password-manager", title: "Start using a password manager",
+          why: "It lets everyone use a long, different password for every account without remembering them.",
+          how: "Pick a reputable password manager, protect it with a long master password and MFA, and move your most important accounts in first.",
+          time: "1 hour", who: "You", priority: 2, links: ["sbAccounts", "bitwarden", "keepassxc"]
+        },
+        {
+          id: "q-hibp", title: "Check whether your email addresses appear in known data breaches",
+          why: "Breached passwords are tried automatically against your accounts.",
+          how: {
+            starter: "Type each work email address into Have I Been Pwned. If one shows up, change that password everywhere it was used and turn on MFA.",
+            confident: "Use the free domain search to see every breached address on your domain at once (you must prove you own the domain).",
+            technical: "Set up domain search notifications so you hear about new breaches automatically."
+          },
+          time: "15 min", who: "You", priority: 2, links: ["hibp", "hibpDomain"]
+        },
+        {
+          id: "q-admin", title: "Make sure day-to-day accounts are not administrator accounts",
+          why: "If an admin account is phished, the attacker controls everything.",
+          how: "Give admin rights only to the people who need them, and have them use a separate admin account only for admin tasks.",
+          time: "30 min", who: "You or your IT provider", e8: "admin", priority: 2, links: ["sbAccounts"]
+        },
+        {
+          id: "q-backup", title: "Back up important data, keep one copy offline, and test a restore",
+          why: "A tested backup is what lets you recover from ransomware without paying.",
+          how: "Follow the 3-2-1 rule: three copies, on two kinds of storage, one kept offline or offsite. Then restore one file to prove it works. Repeat the test every quarter.",
+          time: "half a day", who: "You or your IT provider", e8: "backups", priority: 1,
+          when: function (a) { return a.backups !== "tested"; }, links: ["sbData"]
+        },
+        {
+          id: "q-backup-retest", title: "Schedule a quarterly restore test",
+          why: "Backups fail silently; the only proof is a restore.",
+          how: "Put a recurring calendar reminder in for a restore test every three months, and write down the result.",
+          time: "15 min", who: "You or your IT provider", e8: "backups", priority: 3,
+          when: function (a) { return a.backups === "tested"; }, links: ["sbData"]
+        },
+        {
+          id: "q-wifi", title: "Change the router's default admin password and update its firmware",
+          why: "Routers with default passwords or old firmware are scanned for and taken over automatically.",
+          how: "Sign in to the router, set a long unique admin password, turn on WPA2 or WPA3, update the firmware, and use a separate guest network for visitors.",
+          time: "1 hour", who: "You or your IT provider", priority: 2,
+          when: function (a) { return has(a, "network", "wifi"); }, links: ["sbDevices"]
+        }
+      ]
+    },
+
+    // =====================================================================
+    {
+      id: "e8", title: "Essential Eight Maturity Level One, in plain English",
+      intro: "ASD's eight baseline strategies, written as practical steps. Ticking these off is a self-check, not a formal maturity assessment.",
+      levels: ["confident", "technical"],
+      items: [
+        { id: "e8-pa-1", title: "Turn on automatic updates for browsers, Office, PDF readers and other apps",
+          why: "Internet-facing apps are the most attacked software.", how: "Check each app's update settings; remove any app that can't update itself.",
+          time: "1 hour", who: "You or your IT provider", e8: "patchApps", priority: 1, links: ["e8"] },
+        { id: "e8-pa-2", title: "List installed software and remove what you don't use or that is no longer supported",
+          why: "Every unused program is an extra way in.", how: "Use the Settings / Apps list on each machine, or your IT provider's management tool, to make the list.",
+          time: "half a day", who: "You or your IT provider", e8: "patchApps", priority: 2, links: ["e8"] },
+        { id: "e8-pa-3", title: "Patch internet-facing services (VPN, firewall, remote desktop, website) within two weeks, or 48 hours if exploited",
+          why: "These are scanned constantly; AI has shortened the time from fix to attack.", how: "Ask your IT provider how fast they patch these, and get it in writing. Turn off anything internet-facing you no longer use.",
+          time: "1 hour", who: "Your IT provider", e8: "patchApps", priority: 1, links: ["aiSmall", "e8"],
+          when: function (a) { return has(a, "network", "remote") || has(a, "network", "server") || hasSite(a); } },
+        { id: "e8-po-1", title: "Apply operating system updates within two weeks of release",
+          why: "Known OS weaknesses are exploited quickly once fixes are published.", how: "Check update history on each device; enforce updates through device management if you have it.",
+          time: "1 hour", who: "You or your IT provider", e8: "patchOS", priority: 1, links: ["e8"] },
+        { id: "e8-po-2", title: "Replace operating systems that are no longer supported",
+          why: "No updates means every new weakness stays open.", how: "Plan upgrades or replacements for any unsupported device.",
+          time: "project", who: "You or your IT provider", e8: "patchOS", priority: 2, links: ["e8"] },
+        { id: "e8-mfa-1", title: "Require MFA for email, admin accounts, remote access and online services holding important data",
+          why: "MFA is the single most effective control against account takeover.", how: "Confirm in each admin console that MFA is enforced, not just offered.",
+          time: "1 hour", who: "You or your IT provider", e8: "mfa", priority: 1, links: ["e8", "sbAccounts"] },
+        { id: "e8-mfa-2", title: "Prefer phishing-resistant MFA (passkeys or security keys) for admins",
+          why: "AI-written phishing pages can now trick people into handing over one-time codes.", how: "Register passkeys or hardware keys for admin accounts first.",
+          time: "1 hour", who: "You or your IT provider", e8: "mfa", priority: 3, links: ["e8"] },
+        { id: "e8-ad-1", title: "Review who has admin rights and remove anyone who doesn't need them",
+          why: "Fewer admins means fewer high-value accounts to steal.", how: "Check admin roles in Microsoft 365 / Google and local admin on PCs.",
+          time: "1 hour", who: "You or your IT provider", e8: "admin", priority: 1, links: ["e8"] },
+        { id: "e8-ad-2", title: "Use separate admin accounts, without email or web browsing, for admin work",
+          why: "Admins reading email with admin rights is how a single click becomes a full breach.", how: "Create admin-only accounts; keep everyday work on a normal account.",
+          time: "1 hour", who: "You or your IT provider", e8: "admin", priority: 2, links: ["e8"] },
+        { id: "e8-ac-1", title: "Ask your IT provider about application control (only approved programs can run)",
+          why: "It stops most malware and ransomware from running at all.", how: "Windows has built-in options (Smart App Control, App Control for Business). Ask what fits your set-up.",
+          time: "project", who: "Your IT provider", e8: "appControl", priority: 3, links: ["e8"] },
+        { id: "e8-mac-1", title: "Block Microsoft Office macros from the internet",
+          why: "Macros in emailed documents are a long-standing malware delivery trick.", how: "Set the Office policy to block macros in files from the internet; allow only signed or trusted macros if a business process needs them.",
+          time: "30 min", who: "You or your IT provider", e8: "macros", priority: 2, links: ["e8"],
+          when: function (a) { return a.platform === "m365" || has(a, "devices", "windows"); } },
+        { id: "e8-uh-1", title: "Harden web browsers and PDF readers",
+          why: "Browsers are where most attacks land.", how: "Block ads and pop-ups from untrusted sites, remove unneeded browser extensions, turn off Java and Flash leftovers, keep only one up-to-date PDF reader.",
+          time: "1 hour", who: "You or your IT provider", e8: "hardening", priority: 3, links: ["e8"] },
+        { id: "e8-bk-1", title: "Back up important data daily or weekly, keep copies offline or immutable, and test restores",
+          why: "Backups are your recovery plan for ransomware and mistakes.", how: "Write down what is backed up, where, how often, and when it was last restored.",
+          time: "half a day", who: "You or your IT provider", e8: "backups", priority: 1, links: ["e8", "sbData"] },
+        { id: "e8-tech-1", title: "Run an Essential Eight ML1 self-check on a sample Windows PC",
+          why: "Automated checks find settings people miss.", how: "Try e8mate (early release) or HardeningKitty on a test machine first, and read the output with the E8 guide beside you.",
+          time: "1 hour", who: "You", priority: 3, levels: ["technical"], links: ["e8mate", "hardeningKitty"],
+          when: function (a) { return has(a, "devices", "windows"); } }
+      ]
+    },
+
+    // =====================================================================
+    {
+      id: "email", title: "Email and domain protection",
+      intro: "Stops criminals sending email that looks like it came from you, a common start to invoice fraud.",
+      levels: ["confident", "technical"],
+      when: ownDomain,
+      items: [
+        { id: "em-test", title: "Test your domain's email settings with a free checker",
+          why: "Shows in one minute whether SPF, DKIM and DMARC are set.", how: "Enter your domain in the Internet.nl email test and note anything marked red.",
+          time: "5 min", who: "You", priority: 1, links: ["internetNl"] },
+        { id: "em-spf", title: "Publish one correct SPF record listing every service that sends email for you",
+          why: "SPF tells other mail servers which systems may send as your domain.", how: "Include your email provider and any newsletter, invoicing or CRM tools. Only one SPF record is allowed.",
+          time: "30 min", who: "You or your IT provider", priority: 1, links: ["msDmarc", "gwsDmarc"] },
+        { id: "em-dkim", title: "Turn on DKIM signing in your email provider",
+          why: "DKIM proves your messages weren't altered and came from your provider.", how: "Microsoft 365 and Google Workspace both have a DKIM switch in the admin console; it needs DNS records added.",
+          time: "30 min", who: "You or your IT provider", priority: 1, links: ["msDmarc", "gwsDmarc"] },
+        { id: "em-dmarc", title: "Publish a DMARC record, starting with monitoring (p=none) and moving to quarantine or reject",
+          why: "DMARC tells receivers what to do with fake email using your name.", how: "Start with p=none and a reporting address, review reports for a few weeks, then tighten.",
+          time: "1 hour", who: "You or your IT provider", priority: 1, links: ["msDmarc", "gwsDmarc"] },
+        { id: "em-parked", title: "Lock down domains you own but don't send email from",
+          why: "Unused domains are easy to spoof.", how: "Publish 'v=spf1 -all' and a DMARC reject record on domains that never send email.",
+          time: "15 min", who: "You or your IT provider", priority: 3, links: ["internetNl"] },
+        { id: "em-rules", title: "Check mailboxes for forwarding rules you didn't create",
+          why: "Attackers who get into a mailbox often add hidden rules to forward or delete invoices.", how: "Look at inbox rules and forwarding for key mailboxes, especially accounts and owners.",
+          time: "30 min", who: "You or your IT provider", priority: 2, links: ["sbThreats"] },
+        { id: "em-registrar", title: "Turn on MFA and a registrar lock at your domain registrar",
+          why: "Whoever controls your domain controls your email and website.", how: "Sign in to your registrar, turn on MFA, check contact details are current, and enable the transfer lock.",
+          time: "15 min", who: "You", priority: 2, links: ["sbAccounts"] },
+        { id: "em-checkdmarc", title: "Check all your domains from the command line",
+          why: "Faster when you have several domains.", how: "Install checkdmarc and run it against each domain; fix any warnings.",
+          time: "30 min", who: "You", priority: 3, levels: ["technical"], links: ["checkdmarc"] }
+      ]
+    },
+
+    // =====================================================================
+    {
+      id: "cloud", title: "Microsoft 365 or Google Workspace basics",
+      intro: "Settings in your cloud admin console that close the most common gaps.",
+      levels: ["confident", "technical"],
+      when: function (a) { return a.platform === "m365" || a.platform === "google"; },
+      items: [
+        { id: "m-defaults", title: "Turn on security defaults (or equivalent Conditional Access policies)",
+          why: "One switch enforces MFA and blocks old, insecure sign-in methods.", how: "Microsoft Entra admin centre, then Properties, then Manage security defaults.",
+          time: "15 min", who: "You or your IT provider", e8: "mfa", priority: 1, links: ["msSecurityDefaults"],
+          when: function (a) { return is(a, "platform", "m365"); } },
+        { id: "m-score", title: "Open Microsoft Secure Score and work through the top recommendations",
+          why: "It is free in every tenant and lists your highest-impact fixes.", how: "Microsoft Defender portal, then Secure Score. Do the top five actions first.",
+          time: "1 hour", who: "You or your IT provider", priority: 1, links: ["msSecureScore"],
+          when: function (a) { return is(a, "platform", "m365"); } },
+        { id: "m-admins", title: "Keep two to four Global Administrators, each with MFA",
+          why: "Too many admins means more high-value targets; one admin risks lock-out.", how: "Check Roles and admins; remove extras and give people the narrowest role that works.",
+          time: "30 min", who: "You or your IT provider", e8: "admin", priority: 1, links: ["msSecureScore"],
+          when: function (a) { return is(a, "platform", "m365"); } },
+        { id: "m-forward", title: "Block automatic forwarding of email to outside addresses",
+          why: "A common way attackers quietly copy your mail.", how: "Set the outbound spam policy to block automatic external forwarding, with exceptions only where needed.",
+          time: "15 min", who: "You or your IT provider", priority: 2, links: ["msSecureScore"],
+          when: function (a) { return is(a, "platform", "m365"); } },
+        { id: "m-audit", title: "Make sure audit logging is on",
+          why: "Without logs nobody can tell what an attacker did.", how: "Check that unified audit logging is enabled in Microsoft Purview.",
+          time: "15 min", who: "You or your IT provider", priority: 2, links: ["msSecureScore"],
+          when: function (a) { return is(a, "platform", "m365"); } },
+        { id: "m-tools", title: "Run a free automated check of your tenant",
+          why: "Checks hundreds of settings against published baselines.", how: "Run Maester or ScubaGear with a read-only admin account and review the report.",
+          time: "half a day", who: "You", priority: 3, levels: ["technical"], links: ["maester", "scubaGear"],
+          when: function (a) { return is(a, "platform", "m365"); } },
+
+        { id: "g-2sv", title: "Enforce 2-Step Verification for all users",
+          why: "Stops most account takeovers.", how: "Admin console, then Security, then 2-Step Verification. Allow enrolment, then enforce from a set date.",
+          time: "30 min", who: "You or your IT provider", e8: "mfa", priority: 1, links: ["gws2sv"],
+          when: function (a) { return is(a, "platform", "google"); } },
+        { id: "g-checklist", title: "Work through Google's small business security checklist",
+          why: "Google's own list of recommended settings for 1 to 100 users.", how: "Do the account, email and sharing sections first.",
+          time: "half a day", who: "You or your IT provider", priority: 1, links: ["gwsChecklist"],
+          when: function (a) { return is(a, "platform", "google"); } },
+        { id: "g-admins", title: "Limit super admins to two or three people, each with 2SV",
+          why: "Super admin accounts control everything.", how: "Admin console, then Account, then Admin roles. Use narrower roles for day-to-day tasks.",
+          time: "30 min", who: "You or your IT provider", e8: "admin", priority: 1, links: ["gwsChecklist"],
+          when: function (a) { return is(a, "platform", "google"); } },
+        { id: "g-sharing", title: "Review Drive sharing settings and warn on external sharing",
+          why: "Files shared with 'anyone with the link' leak easily.", how: "Set sharing outside your organisation to warn or restrict, and review files already shared publicly.",
+          time: "1 hour", who: "You or your IT provider", priority: 2, links: ["gwsChecklist"],
+          when: function (a) { return is(a, "platform", "google"); } },
+        { id: "g-tools", title: "Run ScubaGoggles against your Workspace",
+          why: "Checks your settings against published baselines.", how: "Follow the project's set-up guide with a read-only account and review the report.",
+          time: "half a day", who: "You", priority: 3, levels: ["technical"], links: ["scubaGoggles"],
+          when: function (a) { return is(a, "platform", "google"); } },
+
+        { id: "c-thirdparty", title: "Review which third-party apps can access your business data",
+          why: "Malicious 'consent' apps can read mail without needing a password.", how: "Check enterprise or connected apps in the admin console and remove any you don't recognise.",
+          time: "30 min", who: "You or your IT provider", priority: 2, links: ["sbAccounts"] },
+        { id: "c-backup", title: "Check that your cloud email and files are actually backed up",
+          why: "Sync and recycle bins are not backups; deletions and ransomware sync too.", how: "Confirm with your provider what is retained and for how long, and consider a separate backup service.",
+          time: "30 min", who: "You or your IT provider", e8: "backups", priority: 2, links: ["sbData"] }
+      ]
+    },
+
+    // =====================================================================
+    {
+      id: "scams", title: "AI scams and staff awareness",
+      intro: "AI now writes convincing emails and can clone voices and faces. These habits stop most scams, whatever the technology.",
+      levels: ["starter", "confident", "technical"],
+      items: [
+        { id: "s-callback", title: "Agree a rule: any change to bank details is confirmed by phone on a number you already have",
+          why: "Fake invoices and 'new account details' emails are the costliest scam for businesses.", how: "Never use the phone number in the email asking for the change. Write the rule down and tell suppliers.",
+          time: "15 min", who: "You", priority: 1, links: ["sbThreats", "sbAI", "scamwatch"] },
+        { id: "s-urgent", title: "Treat urgent requests for money, gift cards or passwords as suspicious, even from the boss",
+          why: "Pressure and secrecy are the signature of business email compromise.", how: "Make it normal, and safe, for staff to pause and check.",
+          time: "15 min", who: "You", priority: 1, links: ["sbThreats", "sbAI"] },
+        { id: "s-deepfake", title: "Set up a verification step for voice or video requests",
+          why: "Criminals can clone a voice from a short recording.", how: "Agree a code word or a call-back rule for any unusual request made by phone or video.",
+          time: "15 min", who: "You", priority: 1, links: ["sbAI", "sbThreats"] },
+        { id: "s-two-person", title: "Require two people to approve large or unusual payments",
+          why: "One tricked person shouldn't be able to send money alone.", how: "Set it up in your banking or accounting software where possible.",
+          time: "30 min", who: "You", priority: 2, links: ["sbThreats"],
+          when: function (a) { return a.staff !== "1-4"; } },
+        { id: "s-report", title: "Tell staff how to report a suspicious email or call, and thank them when they do",
+          why: "Fast reporting limits the damage.", how: "Name a person or inbox for reports. No blame for clicking; blame only for hiding it.",
+          time: "15 min", who: "You", priority: 2, links: ["sbStaff"] },
+        { id: "s-brief", title: "Run a 15-minute team briefing on current scams",
+          why: "Short, regular reminders work better than a yearly course.", how: "Use the handbook chapters on scams and AI, and current Scamwatch alerts, as talking points.",
+          time: "30 min", who: "You", priority: 2,
+          links: ["sbAI", "sbStaff", "scamwatch"] },
+        { id: "s-ai-attacks", title: "Read ASD's one-page AI-enabled attacks guidance for small businesses",
+          why: "AI speeds up how attackers find unpatched and forgotten systems.", how: "Check the recommended actions against your plan; most are already in the Quick wins list.",
+          time: "15 min", who: "You", priority: 3, links: ["aiSmall"],
+          when: function (a) { return !bigger(a); } },
+        { id: "s-ai-use", title: "Agree what staff may and may not paste into AI tools",
+          why: "Customer and business data typed into public AI tools may leave your control.", how: "Write a short rule: no customer personal details, passwords or confidential data in public AI tools unless approved.",
+          time: "30 min", who: "You", priority: 2, links: ["sbAI"] },
+        { id: "s-socials", title: "Review what the business and key staff share publicly",
+          why: "Org charts, voices and travel plans help criminals build convincing scams.", how: "Check the website and social accounts for details that help impersonation.",
+          time: "30 min", who: "You", priority: 3, links: ["sbAI"] },
+        { id: "s-scamwatch", title: "Subscribe to Scamwatch alerts",
+          why: "Free warnings about scams currently hitting Australians.", how: "Sign up on the Scamwatch website.",
+          time: "5 min", who: "You", priority: 3, links: ["scamwatch"] },
+        { id: "s-medium", title: "Read ASD's AI-enabled attacks guidance for medium-sized businesses with your managers",
+          why: "AI lets attackers find and exploit weaknesses faster; this guide sets out what medium businesses should do about it.", how: "Pick three actions to adopt this quarter.",
+          time: "1 hour", who: "You", priority: 2, links: ["aiMedium"], when: bigger }
+      ]
+    },
+
+    // =====================================================================
+    {
+      id: "website", title: "Website and online shop",
+      intro: "Your website is public, so automated tools scan it every day.",
+      levels: ["starter", "confident", "technical"],
+      when: hasSite,
+      items: [
+        { id: "w-mfa", title: "Turn on MFA for your website, hosting and domain accounts",
+          why: "A hijacked website can be used to steal customer data or spread malware.", how: "Turn on MFA for the site builder or CMS, the hosting control panel and the domain registrar.",
+          time: "30 min", who: "You", e8: "mfa", priority: 1, links: ["sbAccounts"] },
+        { id: "w-updates", title: "Keep the website software, theme and plugins updated automatically",
+          why: "Outdated WordPress plugins are among the most exploited weaknesses on the web.", how: {
+            starter: "Ask your web developer or host to confirm updates are automatic and who checks them.",
+            confident: "Turn on automatic updates for WordPress core, plugins and themes. Delete plugins you don't use.",
+            technical: "Automate updates, remove unused plugins, and check your own site with WPScan."
+          },
+          time: "30 min", who: "You or your web host", e8: "patchApps", priority: 1, links: ["sbDevices"],
+          when: function (a) { return a.website === "wordpress" || a.website === "custom"; } },
+        { id: "w-builder", title: "Check your website builder account's security settings",
+          why: "Hosted builders patch the platform for you, but your account is still yours to protect.", how: "Review who has access, remove old staff, turn on MFA.",
+          time: "15 min", who: "You", priority: 2, links: ["sbAccounts"],
+          when: function (a) { return a.website === "builder"; } },
+        { id: "w-https", title: "Check your HTTPS set-up with a free test",
+          why: "Weak HTTPS settings can expose customer data in transit.", how: "Run SSL Labs against your domain. Aim for A; ask your host to fix anything lower.",
+          time: "5 min", who: "You", priority: 2, links: ["sslLabs", "internetNl"] },
+        { id: "w-headers", title: "Check your website's security headers",
+          why: "Headers help browsers block common attacks on your visitors.", how: "Run the MDN HTTP Observatory and send the results to your developer or host.",
+          time: "5 min", who: "You or your web host", e8: "hardening", priority: 3, links: ["observatory"] },
+        { id: "w-backup", title: "Confirm the website is backed up and you can restore it",
+          why: "Hacked or broken sites need a clean copy to go back to.", how: "Ask your host how often backups run, how long they're kept, and how to restore.",
+          time: "15 min", who: "Your web host", e8: "backups", priority: 2, links: ["sbData"] },
+        { id: "w-payments", title: "Use a reputable payment provider and never store card numbers yourself",
+          why: "Card data is a prime target; letting the provider hold it reduces your risk and obligations.", how: "Use hosted checkout pages from your payment provider. Ask your provider about PCI DSS obligations.",
+          time: "30 min", who: "You or your web host", priority: 1, links: ["sbData"],
+          when: function (a) { return a.shop === "yes" || has(a, "data", "cards"); } },
+        { id: "w-scan", title: "Scan your own site with open-source tools",
+          why: "Finds known weaknesses before attackers do.", how: "Only scan sites you own, and ask your host first. Try testssl.sh, WPScan (WordPress) or Nuclei with safe templates.",
+          time: "1 hour", who: "You", priority: 3, levels: ["technical"], links: ["testssl", "wpscan", "nuclei"] }
+      ]
+    },
+
+    // =====================================================================
+    {
+      id: "provider", title: "Working with your IT provider",
+      intro: "Questions to ask and what to get in writing. You don't need to know the technical answer, only that there is one.",
+      levels: ["starter", "confident"],
+      when: function (a) { return a.it === "provider"; },
+      items: [
+        { id: "p-mfa", title: "Ask: is MFA enforced on every account, including yours as our provider?",
+          why: "Attackers target IT providers to reach all their clients.", how: "Ask for a yes or no, and for any exceptions to be listed.",
+          time: "15 min", who: "Your IT provider", e8: "mfa", priority: 1, links: ["sbAccounts"] },
+        { id: "p-patch", title: "Ask: how quickly do you install security updates, and how do you report it?",
+          why: "Patching speed is your main defence against AI-speed exploitation.", how: "Two weeks for normal updates and 48 hours for actively exploited ones is a good benchmark.",
+          time: "15 min", who: "Your IT provider", e8: "patchOS", priority: 1, links: ["e8"] },
+        { id: "p-backup", title: "Ask: what is backed up, where, and when did you last test a restore?",
+          why: "You want evidence, not assurance.", how: "Ask for the date and result of the last restore test.",
+          time: "15 min", who: "Your IT provider", e8: "backups", priority: 1, links: ["sbData"] },
+        { id: "p-admins", title: "Ask for a list of everyone with admin access to our systems",
+          why: "You should know who holds the keys.", how: "Include provider staff, ex-staff and any service accounts.",
+          time: "15 min", who: "Your IT provider", e8: "admin", priority: 2, links: ["e8"] },
+        { id: "p-e8", title: "Ask: which Essential Eight strategies are in place for us today?",
+          why: "It gives you a shared language and a roadmap.", how: "Share ASD's Essential Eight page and ask for a one-page answer.",
+          time: "15 min", who: "Your IT provider", priority: 2, links: ["e8"] },
+        { id: "p-incident", title: "Ask: what happens if we're attacked, who do we call, and what does it cost?",
+          why: "Out-of-hours response and costs are often unclear until it's too late.", how: "Get the after-hours number and response times in writing.",
+          time: "15 min", who: "Your IT provider", priority: 1, links: ["helpCybercrime"] },
+        { id: "p-access", title: "Make sure you, not only the provider, can get into your accounts",
+          why: "If the relationship ends, you need your domain, email admin and backups.", how: "Keep a break-glass admin account and registrar login under the owner's control, stored safely.",
+          time: "30 min", who: "You", priority: 2, links: ["sbAccounts"] },
+        { id: "p-remote", title: "Ask: which remote access tools do you use, and are they protected by MFA?",
+          why: "Remote management tools are a favourite target.", how: "Ask for the tool names and confirm MFA and logging.",
+          time: "15 min", who: "Your IT provider", priority: 2, links: ["sbDevices"] },
+        { id: "p-contract", title: "Check your contract covers security updates, backups and incident help",
+          why: "Unwritten expectations cause gaps.", how: "Look for these three in the service agreement; ask for them to be added if missing.",
+          time: "30 min", who: "You", priority: 3, links: ["sbHandbook"] },
+        { id: "p-review", title: "Book a six-monthly security review with your provider",
+          why: "Regular check-ins keep progress going.", how: "Bring this plan to the meeting and tick items off together.",
+          time: "15 min", who: "You", priority: 3, links: ["sbHandbook"] }
+      ]
+    },
+
+    // =====================================================================
+    {
+      id: "people", title: "Staff joining and leaving",
+      intro: "Most access problems come from accounts that were never set up properly or never switched off.",
+      levels: ["starter", "confident", "technical"],
+      when: function (a) { return a.staff !== "1-4"; },
+      items: [
+        { id: "j-own", title: "Give every person their own account; avoid shared logins",
+          why: "Shared accounts can't have MFA properly and leave no trail.", how: "Where a shared mailbox is needed, give people access to it from their own account.",
+          time: "1 hour", who: "You or your IT provider", e8: "mfa", priority: 1, links: ["sbAccounts"] },
+        { id: "j-start", title: "Set up new starters with MFA and a password manager on day one",
+          why: "Habits set in the first week stick.", how: "Make it part of a written starter checklist.",
+          time: "15 min", who: "You or your IT provider", e8: "mfa", priority: 2, links: ["sbAccounts"] },
+        { id: "j-least", title: "Give new starters only the access their role needs",
+          why: "Less access means less damage if their account is compromised.", how: "Add access as needed rather than copying a long-serving colleague's rights.",
+          time: "15 min", who: "You or your IT provider", e8: "admin", priority: 2, links: ["sbAccounts"] },
+        { id: "j-brief", title: "Brief new starters on scams and how to report them",
+          why: "New staff are targeted because they don't yet know who is who.", how: "Cover the bank-details call-back rule and who to tell.",
+          time: "15 min", who: "You", priority: 2, links: ["sbStaff"] },
+        { id: "j-leave", title: "Switch off a leaver's accounts on their last day",
+          why: "Old accounts are a common way back in.", how: "Disable email, cloud, software and building access; transfer mailbox and files as needed.",
+          time: "30 min", who: "You or your IT provider", priority: 1, links: ["sbAccounts"] },
+        { id: "j-shared", title: "Change shared passwords and Wi-Fi keys when someone leaves",
+          why: "Anything they knew still works until it's changed.", how: "Keep a list of shared secrets in the password manager so you know what to change.",
+          time: "30 min", who: "You", priority: 2, links: ["sbAccounts"] },
+        { id: "j-devices", title: "Collect and wipe business devices from leavers",
+          why: "Devices hold data and saved sign-ins.", how: "Wipe or reset devices before reissuing them.",
+          time: "30 min", who: "You or your IT provider", priority: 2, links: ["sbDevices"] },
+        { id: "j-byod", title: "Set basic rules for personal devices used for work",
+          why: "Personal phones and laptops hold business email and data.", how: "Require a screen lock, updates and MFA; remove business accounts when someone leaves.",
+          time: "30 min", who: "You", priority: 2, links: ["sbDevices"],
+          when: function (a) { return has(a, "devices", "byod"); } }
+      ]
+    },
+
+    // =====================================================================
+    {
+      id: "incident", title: "If something goes wrong",
+      intro: "A one-page plan so you know who to call before you need to.",
+      levels: ["starter", "confident", "technical"],
+      items: [
+        { id: "i-hotline", title: "Save the Australian Cyber Security Hotline: 1300 CYBER1 (1300 292 371), 24/7",
+          why: "Free help from ASD, day or night.", how: "Put it in your phone and on the one-page plan.",
+          time: "5 min", who: "You", priority: 1, links: ["helpCybercrime"] },
+        { id: "i-plan", title: "Write a one-page incident plan: who to call, in what order",
+          why: "In a crisis nobody remembers phone numbers or passwords.", how: "List your IT provider, bank, insurer, the hotline and key staff. Print it and keep a copy off the computer.",
+          time: "30 min", who: "You", priority: 1, links: ["helpCybercrime"] },
+        { id: "i-bank", title: "Know how to contact your bank's fraud team fast",
+          why: "Money sent to criminals can sometimes be recovered if the bank acts within hours.", how: "Add the fraud number to your plan.",
+          time: "5 min", who: "You", priority: 1, links: ["helpCybercrime"] },
+        { id: "i-report", title: "Know how to report: ReportCyber for cybercrime, Scamwatch for scams",
+          why: "Reports help police and warn other businesses.", how: "Bookmark both pages.",
+          time: "5 min", who: "You", priority: 2, links: ["helpCybercrime", "scamwatch"] },
+        { id: "i-idcare", title: "Register with IDCARE's free Small Business Cyber Resilience Service",
+          why: "Free expert help to build a plan and recover from incidents, for businesses with 19 or fewer staff.", how: "Fill in IDCARE's form or call 1800 595 170 (Mon to Fri, 8am to 6pm AEST).",
+          time: "15 min", who: "You", priority: 2, links: ["sbcrs", "idcareSmallBiz"],
+          when: function (a) { return a.staff === "1-4" || a.staff === "5-19"; } },
+        { id: "i-ndb", title: "Check whether the Notifiable Data Breaches scheme applies to you",
+          why: "Some businesses must tell affected people and the OAIC about serious data breaches.", how: "It applies to many businesses over $3 million turnover and to health service providers, among others. Check the OAIC page.",
+          time: "15 min", who: "You", priority: 2, links: ["oaicNdb"],
+          when: function (a) { return has(a, "data", "personal") || has(a, "data", "health"); } },
+        { id: "i-insurance", title: "Check whether your insurance covers cyber incidents",
+          why: "Many policies exclude cyber losses unless you have specific cover.", how: "Ask your broker; insurers often ask about MFA, backups and updates, which this plan covers.",
+          time: "15 min", who: "You", priority: 3, links: ["sbHandbook"] }
+      ]
+    }
+  ];
+})();
+
+</script>
+  <script>
+/* data/tools.js */
+/*
+ * CyberCheck: free tool directory by level (outline v0.3, section 6).
+ * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Each area lists link ids (data/links.js) per level. A user sees their
+ * own level and every level below it.
+ */
+window.CC = window.CC || {};
+
+window.CC.TOOLS = [
+  { area: "Overall health",
+    starter: ["healthCheck", "sbHandbook"], confident: ["e8"], technical: ["e8mate"] },
+  { area: "Breached accounts and passwords",
+    starter: ["hibp", "bitwarden", "keepassxc"], confident: ["hibpDomain"], technical: [] },
+  { area: "Email and domain spoofing",
+    starter: ["internetNl"], confident: ["msDmarc", "gwsDmarc"], technical: ["checkdmarc"] },
+  { area: "Website",
+    starter: ["sslLabs", "observatory"], confident: [], technical: ["testssl", "wpscan", "nuclei"] },
+  { area: "Microsoft 365 / Google Workspace",
+    starter: ["msSecurityDefaults", "gws2sv"], confident: ["msSecureScore", "gwsChecklist"], technical: ["maester", "scubaGear", "scubaGoggles"] },
+  { area: "Computers, phones and updates",
+    starter: ["howTo"], confident: ["sbDevices", "aiSmall", "aiMedium"], technical: ["hardeningKitty", "e8mate"] },
+  { area: "Network and Wi-Fi",
+    starter: ["sbDevices"], confident: [], technical: ["nmap", "greenbone"] },
+  { area: "Scams and staff",
+    starter: ["sbAI", "sbThreats", "scamwatch", "sbStaff"], confident: [], technical: [] },
+  { area: "Help and incidents",
+    starter: ["helpCybercrime", "sbcrs", "scamwatch"], confident: ["oaicNdb"], technical: [] }
+];
+
+</script>
+  <script>
+/* assets/app.js */
+/*
+ * CyberCheck: wizard app.
+ * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * No framework, no build step, no network calls. State lives in
+ * localStorage on the user's own device only.
+ */
+(function () {
+  "use strict";
+
+  var VERSION = "0.2.0";
+  var STORE_KEY = "cybercheck.v1";
+  var CC = window.CC;
+  var app = document.getElementById("app");
+  var embedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  document.getElementById("app-version").textContent = VERSION;
+
+  // ---------------------------------------------------------------- state
+  var state = load() || freshState();
+
+  function freshState() {
+    return { screen: "welcome", q: 0, answers: {}, levelOverride: null, done: {}, showAll: false, startedAt: today() };
+  }
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); return s && s.answers ? s : null; } catch (e) { return null; }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* private mode: keep in memory */ }
+  }
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  // ---------------------------------------------------------------- helpers
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") n.className = v;
+      else if (k === "style") n.style.cssText = v; // CSSOM: allowed under the strict CSP
+      else if (k === "text") n.textContent = v;
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    });
+    (children || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return n;
+  }
+  function render(nodes) {
+    app.innerHTML = "";
+    nodes.forEach(function (n) { if (n) app.appendChild(n); });
+    window.scrollTo(0, 0);
+  }
+  function focusMain() {
+    var h = app.querySelector("h1, h2");
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  }
+  function extLink(id) {
+    var l = CC.LINKS[id];
+    if (!l) return null;
+    return el("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", title: "Last checked " + l.checked }, [l.title]);
+  }
+
+  function visibleQuestions() {
+    return CC.QUESTIONS.filter(function (q) { return !q.showIf || q.showIf(state.answers); });
+  }
+
+  function computedLevel() {
+    var score = 0;
+    CC.QUESTIONS.forEach(function (q) { if (q.score && state.answers[q.id] === "yes") score++; });
+    if (score >= 4) return "technical";
+    if (score >= 2) return "confident";
+    return "starter";
+  }
+  function level() { return state.levelOverride || computedLevel(); }
+  var LEVEL_ORDER = ["starter", "confident", "technical"];
+
+  // Which checklists and items apply to these answers and this level.
+  function plan() {
+    var a = state.answers, lv = level();
+    return CC.CHECKLISTS.map(function (cl) {
+      var applies = !cl.when || cl.when(a);
+      var levelFit = cl.levels.indexOf(lv) !== -1;
+      var items = cl.items.filter(function (it) {
+        if (it.when && !it.when(a)) return false;
+        if (it.levels && it.levels.indexOf(lv) === -1) return false;
+        return true;
+      });
+      return { cl: cl, applies: applies, levelFit: levelFit, items: items,
+        shown: applies && items.length > 0 && (levelFit || state.showAll) };
+    });
+  }
+
+  function statusOf(items) {
+    var n = items.length, d = items.filter(function (i) { return state.done[i.id]; }).length;
+    return { n: n, d: d, label: d === 0 ? "Not started" : d === n ? "Done" : "In progress",
+      cls: d === 0 ? "st-none" : d === n ? "st-done" : "st-prog" };
+  }
+
+  function howFor(it) {
+    if (typeof it.how === "string") return it.how;
+    return it.how[level()] || it.how.confident || it.how.starter || "";
+  }
+
+  // ---------------------------------------------------------------- screens
+  function showWelcome() {
+    var resume = Object.keys(state.answers).length > 0;
+    render([
+      el("section", { class: "card hero" }, [
+        el("h1", { text: "Find out what to fix first, and which free tools to use" }),
+        el("p", { class: "lead", text: "Answer about 15 quick questions. CyberCheck works out your comfort level and your set-up, then gives you a personal plan: plain-English checklists, ordered by risk, with links to free tools and official Australian Government guidance." }),
+        el("ul", { class: "ticks" }, [
+          el("li", { text: "Takes under 10 minutes. No sign-up, no email." }),
+          el("li", { text: "Private: your answers stay in this browser and are never sent anywhere." }),
+          el("li", { text: "Free and open source. No paid tier, no sales pitch." }),
+          el("li", { text: "Built around ASD's Essential Eight and cyber.gov.au advice." })
+        ]),
+        el("div", { class: "actions" }, [
+          el("button", { class: "btn primary", onclick: function () { state.screen = "q"; state.q = 0; save(); route(); } },
+            [resume ? "Start again from question 1" : "Start the check"]),
+          resume ? el("button", { class: "btn", onclick: function () { state.screen = "plan"; save(); route(); } }, ["Go to my saved plan"]) : null
+        ]),
+        el("p", { class: "small muted", text: "CyberCheck does not scan or test your systems. It is general guidance, not a certified assessment." })
+      ])
+    ]);
+    focusMain();
+  }
+
+  function showQuestion() {
+    var qs = visibleQuestions();
+    if (state.q >= qs.length) { state.screen = "level"; save(); return route(); }
+    var q = qs[state.q];
+    var ans = state.answers[q.id];
+    var groupName = q.group === "level" ? "About you" : q.group === "business" ? "About your business" : "Before we start";
+    var pct = Math.round((state.q / qs.length) * 100);
+
+    var opts = el("div", { class: "options", role: q.type === "multi" ? "group" : "radiogroup", "aria-labelledby": "qtext" },
+      q.options.map(function (o) {
+        var checked = q.type === "multi" ? (Array.isArray(ans) && ans.indexOf(o.v) !== -1) : ans === o.v;
+        var input = el("input", { type: q.type === "multi" ? "checkbox" : "radio", name: q.id, value: o.v, checked: checked,
+          onchange: function (e) {
+            if (q.type === "multi") {
+              var cur = Array.isArray(state.answers[q.id]) ? state.answers[q.id].slice() : [];
+              if (e.target.checked) {
+                if (o.v === "none") cur = ["none"]; else { cur = cur.filter(function (x) { return x !== "none"; }); cur.push(o.v); }
+              } else cur = cur.filter(function (x) { return x !== o.v; });
+              state.answers[q.id] = cur;
+              save(); showQuestion();
+            } else {
+              state.answers[q.id] = o.v; save();
+              if (q.id === "incident" && o.v === "yes") { state.screen = "urgent"; save(); return route(); }
+              next();
+            }
+          } });
+        return el("label", { class: "option" + (checked ? " selected" : "") }, [input, el("span", { text: o.label })]);
+      }));
+
+    function next() { state.q++; save(); route(); }
+
+    render([
+      el("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Progress" },
+        [el("div", { class: "bar", style: "width:" + pct + "%" })]),
+      el("section", { class: "card question" }, [
+        el("div", { class: "eyebrow", text: groupName + " · Question " + (state.q + 1) + " of " + qs.length }),
+        el("h1", { id: "qtext", text: q.text }),
+        q.help ? el("p", { class: "muted", text: q.help }) : null,
+        opts,
+        el("div", { class: "actions" }, [
+          el("button", { class: "btn", onclick: function () {
+            if (state.q === 0) { state.screen = "welcome"; } else { state.q--; }
+            save(); route();
+          } }, ["Back"]),
+          q.type === "multi"
+            ? el("button", { class: "btn primary", disabled: !(Array.isArray(ans) && ans.length), onclick: next }, ["Next"])
+            : (ans ? el("button", { class: "btn primary", onclick: next }, ["Next"]) : null)
+        ])
+      ])
+    ]);
+    focusMain();
+  }
+
+  function urgentPanel() {
+    return el("section", { class: "card urgent" }, [
+      el("h2", { text: "If something is happening right now" }),
+      el("ol", {}, [
+        el("li", {}, ["Call the ", el("strong", { text: "Australian Cyber Security Hotline on " }), el("a", { href: "tel:1300292371" }, [el("strong", { text: "1300 CYBER1 (1300 292 371)" })]), ". It is free and open 24/7."]),
+        el("li", { text: "If money has been sent, call your bank's fraud team immediately. Speed matters." }),
+        el("li", { text: "Don't turn off or wipe affected computers yet. Disconnect them from the network (unplug the cable, turn off Wi-Fi) instead." }),
+        el("li", { text: "From a device you trust, change the password and turn on MFA for any account you think is affected, starting with email." }),
+        el("li", {}, ["Report it through ReportCyber: ", extLink("helpCybercrime"), "."]),
+        el("li", {}, ["Businesses with 19 or fewer staff can get free expert help from IDCARE: call 1800 595 170 or see ", extLink("sbcrs"), "."])
+      ])
+    ]);
+  }
+
+  function showUrgent() {
+    render([
+      urgentPanel(),
+      el("div", { class: "actions" }, [
+        el("button", { class: "btn", onclick: function () { state.screen = "q"; state.q = 0; save(); route(); } }, ["Back"]),
+        el("button", { class: "btn primary", onclick: function () { state.screen = "q"; state.q = 1; save(); route(); } }, ["I've done what I can now. Continue the check"])
+      ])
+    ]);
+    focusMain();
+  }
+
+  function levelPicker(onPick) {
+    var lv = level();
+    return el("div", { class: "level-picker", role: "radiogroup", "aria-label": "Your level" },
+      LEVEL_ORDER.map(function (k) {
+        var L = CC.LEVELS[k];
+        return el("label", { class: "level-opt" + (lv === k ? " selected" : "") }, [
+          el("input", { type: "radio", name: "level", value: k, checked: lv === k, onchange: function () {
+            state.levelOverride = k === computedLevel() ? null : k; save(); onPick();
+          } }),
+          el("span", { class: "level-name", text: L.name }),
+          el("span", { class: "level-blurb", text: L.blurb })
+        ]);
+      }));
+  }
+
+  function showLevel() {
+    var lv = level();
+    render([
+      el("section", { class: "card" }, [
+        el("div", { class: "eyebrow", text: "Your level" }),
+        el("h1", { text: "We suggest the " + CC.LEVELS[lv].name + " plan" }),
+        el("p", { text: "This only changes how each step is explained and which tools are offered. There are no wrong answers, and you can switch at any time." }),
+        levelPicker(showLevel),
+        el("div", { class: "actions" }, [
+          el("button", { class: "btn", onclick: function () { state.screen = "q"; state.q = visibleQuestions().length - 1; save(); route(); } }, ["Back"]),
+          el("button", { class: "btn primary", onclick: function () { state.screen = "plan"; save(); route(); } }, ["Show my plan"])
+        ])
+      ])
+    ]);
+    focusMain();
+  }
+
+  function itemNode(it) {
+    var id = "it-" + it.id;
+    var done = !!state.done[it.id];
+    var meta = [
+      el("span", { class: "tag", text: "⏱ " + it.time }),
+      el("span", { class: "tag", text: "👤 " + it.who }),
+      it.e8 ? el("span", { class: "tag e8", title: "Essential Eight strategy", text: "E8: " + CC.E8[it.e8] }) : null,
+      it.priority === 1 ? el("span", { class: "tag pri", text: "Do first" }) : null
+    ];
+    var links = (it.links || []).map(extLink).filter(Boolean);
+    return el("li", { class: "item" + (done ? " done" : "") }, [
+      el("input", { type: "checkbox", id: id, checked: done, onchange: function (e) {
+        if (e.target.checked) state.done[it.id] = today(); else delete state.done[it.id];
+        save(); showPlan(true);
+      } }),
+      el("div", { class: "item-body" }, [
+        el("label", { for: id, class: "item-title", text: it.title }),
+        el("p", { class: "why" }, [el("strong", { text: "Why: " }), it.why]),
+        el("p", { class: "how" }, [el("strong", { text: "How: " }), howFor(it)]),
+        el("div", { class: "meta" }, meta),
+        links.length ? el("ul", { class: "links" }, links.map(function (a) { return el("li", {}, [a]); })) : null
+      ])
+    ]);
+  }
+
+  function topFive(p) {
+    var all = [];
+    p.forEach(function (x, ci) {
+      if (!x.shown) return;
+      x.items.forEach(function (it, ii) {
+        if (!state.done[it.id]) all.push({ it: it, cl: x.cl, key: it.priority * 1000 + ci * 50 + ii });
+      });
+    });
+    all.sort(function (a, b) { return a.key - b.key; });
+    // Spread the five across checklists: at most two from any one checklist.
+    var per = {}, out = [];
+    all.forEach(function (f) {
+      if (out.length < 5 && (per[f.cl.id] || 0) < 2) { out.push(f); per[f.cl.id] = (per[f.cl.id] || 0) + 1; }
+    });
+    return out;
+  }
+
+  function e8Table(p) {
+    var by = {};
+    Object.keys(CC.E8).forEach(function (k) { by[k] = []; });
+    p.forEach(function (x) { if (x.shown) x.items.forEach(function (it) { if (it.e8) by[it.e8].push(it); }); });
+    return el("table", { class: "e8table" }, [
+      el("thead", {}, [el("tr", {}, [el("th", { text: "Essential Eight strategy" }), el("th", { text: "Your progress" }), el("th", { text: "Steps done" })])]),
+      el("tbody", {}, Object.keys(CC.E8).map(function (k) {
+        var items = by[k];
+        if (!items.length) return el("tr", {}, [el("td", { text: CC.E8[k] }), el("td", { class: "muted", text: "Not in your plan yet" }), el("td", { text: "–" })]);
+        var s = statusOf(items);
+        return el("tr", {}, [el("td", { text: CC.E8[k] }), el("td", {}, [el("span", { class: "status " + s.cls, text: s.label })]), el("td", { text: s.d + " of " + s.n })]);
+      }))
+    ]);
+  }
+
+  function toolDirectory() {
+    var lv = level(), upto = LEVEL_ORDER.slice(0, LEVEL_ORDER.indexOf(lv) + 1);
+    var rows = CC.TOOLS.map(function (t) {
+      var ids = [];
+      upto.forEach(function (k) { ids = ids.concat(t[k] || []); });
+      ids = ids.filter(function (v, i) { return ids.indexOf(v) === i; });
+      if (!ids.length) return null;
+      return el("div", { class: "tool-area" }, [
+        el("h3", { text: t.area }),
+        el("ul", { class: "links" }, ids.map(function (id) {
+          var tech = (t.technical || []).indexOf(id) !== -1;
+          return el("li", { class: tech ? "tech" : "" }, [extLink(id), tech ? el("span", { class: "tag warn", text: "Install and run" }) : null]);
+        }))
+      ]);
+    }).filter(Boolean);
+    return el("section", { class: "card", id: "tools" }, [
+      el("h2", { text: "Free tools for the " + CC.LEVELS[lv].name + " level" }),
+      lv === "technical" ? el("div", { class: "callout warn" }, [
+        el("strong", { text: "Only scan what you own. " }),
+        "Run scanners only against systems your business owns or has written permission to test. Scanning someone else's systems without permission can be an offence under Part 10.7 of the Commonwealth Criminal Code. Ask your web host or IT provider before scanning anything they run, and start with the safest, non-intrusive options."
+      ]) : null,
+      el("p", { class: "muted small", text: "Links go to the official project or government page. No affiliate links, no sponsored placement. Hover a link to see when it was last checked." }),
+      el("div", { class: "tool-grid" }, rows)
+    ]);
+  }
+
+  function showPlan(keepScroll) {
+    var y = window.scrollY;
+    var openIds = {};
+    app.querySelectorAll("details[open]").forEach(function (d) { openIds[d.id] = true; });
+    var first = !keepScroll;
+
+    var a = state.answers, lv = level(), p = plan();
+    var shown = p.filter(function (x) { return x.shown; });
+    var hiddenByLevel = p.filter(function (x) { return x.applies && x.items.length && !x.levelFit; });
+    var allItems = [].concat.apply([], shown.map(function (x) { return x.items; }));
+    var overall = statusOf(allItems);
+    var five = topFive(p);
+
+    var header = el("section", { class: "card plan-head" }, [
+      el("div", { class: "eyebrow", text: "Your personal plan" }),
+      el("h1", { text: "Your cyber security plan" }),
+      el("p", {}, ["Level: ", el("strong", { text: CC.LEVELS[lv].name }), " · ", String(allItems.length), " steps in ", String(shown.length), " checklists · ",
+        el("strong", { text: overall.d + " done" }), " · Started " + state.startedAt]),
+      el("div", { class: "overall" }, [el("div", { class: "bar", style: "width:" + (overall.n ? Math.round(overall.d / overall.n * 100) : 0) + "%" })]),
+      el("div", { class: "actions no-print" }, [
+        el("button", { class: "btn primary", onclick: function () { openAll(); window.print(); } }, ["Print or save as PDF"]),
+        el("button", { class: "btn", onclick: downloadIcs }, ["90-day reminder (calendar file)"]),
+        el("button", { class: "btn", onclick: exportJson }, ["Export my answers"]),
+        el("button", { class: "btn", onclick: function () { state.screen = "level"; save(); route(); } }, ["Change level"]),
+        el("button", { class: "btn", onclick: function () { state.screen = "q"; state.q = 0; save(); route(); } }, ["Edit answers"]),
+        el("button", { class: "btn danger", onclick: resetAll }, ["Start over"])
+      ]),
+      embedded ? el("p", { class: "small muted no-print", text: "You're viewing CyberCheck inside another page, which may block printing and file downloads. To use them, open CyberCheck in its own browser tab or from the downloaded file." }) : null
+    ]);
+
+    var summary = el("section", { class: "card summary" }, [
+      el("h2", { text: "Owner summary: your next five steps" }),
+      five.length ? el("ol", { class: "five" }, five.map(function (f) {
+        return el("li", {}, [el("strong", { text: f.it.title }), el("span", { class: "muted", text: " · " + f.it.time + " · " + f.it.who + " · " + f.cl.title })]);
+      })) : el("p", { text: "Every step in your plan is ticked off. Well done. Revisit in 90 days, or switch on more checklists below." }),
+      el("p", { class: "small muted", text: "Progress here is self-reported. It shows what you have done, not a formal maturity level." })
+    ]);
+
+    var progress = el("section", { class: "card" }, [
+      el("h2", { text: "Progress by checklist" }),
+      el("ul", { class: "cl-progress" }, shown.map(function (x) {
+        var s = statusOf(x.items);
+        return el("li", {}, [el("a", { href: "#cl-" + x.cl.id, onclick: function () { var d = document.getElementById("cl-" + x.cl.id); if (d) d.open = true; } }, [x.cl.title]),
+          el("span", { class: "status " + s.cls, text: s.label + " (" + s.d + "/" + s.n + ")" })]);
+      })),
+      el("h3", { text: "Essential Eight progress" }),
+      e8Table(p)
+    ]);
+
+    var lists = shown.map(function (x, i) {
+      var s = statusOf(x.items);
+      var d = el("details", { class: "card checklist", id: "cl-" + x.cl.id, open: first ? (i === 0) : !!openIds["cl-" + x.cl.id] }, [
+        el("summary", {}, [el("span", { class: "cl-title", text: x.cl.title }), el("span", { class: "status " + s.cls, text: s.d + " of " + s.n })]),
+        el("p", { class: "muted", text: x.cl.intro }),
+        el("ul", { class: "items" }, x.items.map(itemNode))
+      ]);
+      return d;
+    });
+
+    var more = hiddenByLevel.length ? el("section", { class: "card no-print" }, [
+      el("h2", { text: state.showAll ? "Showing extra checklists" : "More checklists are available" }),
+      el("p", { text: state.showAll
+        ? "You're also seeing checklists written for other levels. Some steps may need an admin login or your IT provider."
+        : hiddenByLevel.length + " more checklist(s) apply to your business but are written for a more technical level: " + hiddenByLevel.map(function (x) { return x.cl.title; }).join(", ") + ". You can show them and pass them to your IT provider." }),
+      el("button", { class: "btn", onclick: function () { state.showAll = !state.showAll; save(); showPlan(true); } }, [state.showAll ? "Hide them" : "Show them"])
+    ]) : null;
+
+    render([a.incident === "yes" ? urgentPanel() : null, header, summary, progress].concat(lists, [more, toolDirectory()]));
+    if (keepScroll) window.scrollTo(0, y); else focusMain();
+  }
+
+  function openAll() { app.querySelectorAll("details").forEach(function (d) { d.open = true; }); }
+  window.addEventListener("beforeprint", openAll);
+
+  // ---------------------------------------------------------------- exports
+  function download(name, mime, text) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = el("a", { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function downloadIcs() {
+    var d = new Date(); d.setDate(d.getDate() + 90);
+    var ymd = function (x) { return x.toISOString().slice(0, 10).replace(/-/g, ""); };
+    var end = new Date(d); end.setDate(end.getDate() + 1);
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CyberCheck//Self-check reminder//EN", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:cybercheck-" + stamp + "@local",
+      "DTSTAMP:" + stamp,
+      "DTSTART;VALUE=DATE:" + ymd(d),
+      "DTEND;VALUE=DATE:" + ymd(end),
+      "SUMMARY:CyberCheck 90-day review",
+      "DESCRIPTION:Re-open CyberCheck in the same browser\\, update your answers and tick off progress. Test a backup restore while you're at it.",
+      "END:VEVENT", "END:VCALENDAR", ""
+    ].join("\r\n");
+    download("cybercheck-reminder.ics", "text/calendar", ics);
+  }
+  function exportJson() {
+    var out = { tool: "CyberCheck", version: VERSION, exported: today(), level: level(), answers: state.answers, done: state.done };
+    download("cybercheck-answers-" + today() + ".json", "application/json", JSON.stringify(out, null, 2));
+  }
+  function resetAll() {
+    if (!app.querySelector(".confirm-reset")) {
+      var bar = el("div", { class: "callout warn confirm-reset" }, [
+        "This clears your answers and ticks from this browser. ",
+        el("button", { class: "btn danger", onclick: function () { try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ } state = freshState(); route(); } }, ["Yes, start over"]),
+        " ",
+        el("button", { class: "btn", onclick: function () { bar.remove(); } }, ["Cancel"])
+      ]);
+      app.querySelector(".plan-head").appendChild(bar);
+    }
+  }
+
+  // ---------------------------------------------------------------- router
+  function route() {
+    switch (state.screen) {
+      case "q": return showQuestion();
+      case "urgent": return showUrgent();
+      case "level": return showLevel();
+      case "plan": return showPlan();
+      default: return showWelcome();
+    }
+  }
+  route();
+})();
+
+</script>
+</body>
+</html>
