@@ -11,7 +11,9 @@
  *    Technologies", sit beside relevant steps only, and never replace or
  *    delay the free guidance. At most one per checklist.
  *  - Service descriptions come from ramatechnologies.com.au (checked
- *    14 December 2026). rDBA wording is drafted for owner confirmation.
+ *    14 December 2026). rDBA per owner (14 December 2026): RMAT's
+ *    cyber-encrypted, Resonance-Based Storage Architecture (RBSA) product.
+ *    No rDBA web page yet, so its links go to the home page.
  */
 window.CC = window.CC || {};
 
@@ -29,13 +31,12 @@ window.CC = window.CC || {};
 
     whyWeBuiltIt: "We built CyberCheck because AI-driven attacks now hit Australian small businesses every day, and the free help that exists is scattered. We give it away so every business can make a start.",
 
-    notCyber: "RAMA Technologies does not provide cyber security services, and nothing in CyberCheck is for sale. For hands-on cyber help, use the free government services listed here or a qualified cyber security provider.",
+    notCyber: "RAMA Technologies does not provide cyber security services, such as security assessments, monitoring or incident response, and nothing in CyberCheck is for sale. For hands-on cyber help, use the free government services listed here or a qualified cyber security provider.",
 
     // Services, from ramatechnologies.com.au (14 December 2026), plus rDBA.
     services: [
-      { id: "rdba", name: "rDBA: remote database administration",
-        text: "We look after business databases remotely: monitoring, patching, backups and tested restores, so your data is there when you need it.",
-        draft: true },
+      { id: "rdba", name: "rDBA: encrypted data storage",
+        text: "Cyber-encrypted data storage built on our Resonance-Based Storage Architecture (RBSA)." },
       { id: "appdev", name: "Application development",
         text: "Web, mobile and enterprise applications, from new builds to modernising older systems." },
       { id: "aidev", name: "AI development",
@@ -52,11 +53,11 @@ window.CC = window.CC || {};
     // key = checklist item id; service = id above.
     hooks: {
       "q-backup": { service: "rdba",
-        text: "Running a business database (for example accounting, CRM or a line-of-business system on SQL Server, Oracle, MySQL or PostgreSQL)? Backups and restore tests for databases need extra care. Our rDBA service does this remotely." },
+        text: "Deciding where to keep your most important business data? rDBA is our cyber-encrypted storage, built on our Resonance-Based Storage Architecture." },
       "e8-bk-1": { service: "rdba",
-        text: "Database backups need regular restore tests too. Our rDBA service monitors, patches and tests restores for business databases." },
+        text: "Want a copy of important data held in encrypted storage? rDBA is our cyber-encrypted storage, built on our Resonance-Based Storage Architecture." },
       "c-backup": { service: "rdba",
-        text: "If your business data also sits in a database outside Microsoft 365 or Google, our rDBA service can look after its backups and patching." },
+        text: "Need somewhere separate from Microsoft 365 or Google to keep important data? rDBA is our cyber-encrypted storage architecture." },
       "w-updates": { service: "appdev",
         text: "Website or app built on an older platform that's hard to keep updated? Our application development team modernises older systems." },
       "s-ai-use": { service: "aigov",

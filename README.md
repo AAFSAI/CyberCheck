@@ -124,7 +124,7 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 
 CyberCheck is a free tool from RAMA Technologies (Remote and Mobile Applications Technologies Pty Ltd). The page says plainly that **RAMA Technologies does not provide cyber security services** and that nothing in CyberCheck is for sale. It credits RMAT in the header, on the welcome screen, in an "About RAMA Technologies" section at the end of every plan, and on printed plans.
 
-A few steps carry a short, clearly labelled **From RAMA Technologies** note about a related RMAT service (for example rDBA beside database backup steps). Rules: at most one per checklist, never on screen in place of the free guidance, never printed with the steps. Wording and the services list live in `data/rmat.js`. Links to the RMAT website carry `utm_source=cybercheck` so RMAT can see visits that came from the tool; CyberCheck itself still sends no data anywhere.
+A few steps carry a short, clearly labelled **From RAMA Technologies** note about a related RMAT service (for example rDBA, RMAT's cyber-encrypted storage, beside backup steps). Rules: at most one per checklist, never on screen in place of the free guidance, never printed with the steps. Wording and the services list live in `data/rmat.js`. Links to the RMAT website carry `utm_source=cybercheck` so RMAT can see visits that came from the tool; CyberCheck itself still sends no data anywhere.
 
 ## 6. Keeping it current
 

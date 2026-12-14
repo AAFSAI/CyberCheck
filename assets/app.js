@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.3.0";
+  var VERSION = "0.3.1";
   var STORE_KEY = "cybercheck.v1";
   var CC = window.CC;
   var R = CC.RMAT;
