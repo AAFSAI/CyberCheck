@@ -1,5 +1,5 @@
 /*
- * CyberCheck: free tool directory by level (outline v0.3, section 6).
+ * CyberGuidePost: free tool directory by level (outline v0.3, section 6).
  * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
  * SPDX-License-Identifier: AGPL-3.0-only
  *

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Builds dist/cybercheck.html: the whole wizard in ONE file that anyone can
+ * Builds dist/cyberguidepost.html: the whole wizard in ONE file that anyone can
  * open by double-clicking, email to a colleague, or put on any website.
  * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -29,5 +29,5 @@ html = html.replace('<a href="LICENSE">GNU AGPL-3.0</a>',
   '<a href="https://github.com/AAFSAI/CyberCheck/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPL-3.0</a>');
 
 mkdirSync(root + "dist", { recursive: true });
-writeFileSync(root + "dist/cybercheck.html", html);
-console.log(`Wrote dist/cybercheck.html (${Math.round(html.length / 1024)} KB)`);
+writeFileSync(root + "dist/cyberguidepost.html", html);
+console.log(`Wrote dist/cyberguidepost.html (${Math.round(html.length / 1024)} KB)`);

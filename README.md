@@ -1,15 +1,15 @@
 Remote and Mobile Applications Technologies Pty Ltd  ·  RMAT-CYB-UM-001
 
-# CyberCheck
+# CyberGuidePost
 
 **A free, private, step-by-step cyber security self-check for Australian small and medium businesses.**
 
-CyberCheck asks about 15 short questions, works out how comfortable you are with technology and what your business runs on, then gives you a personal plan: plain-English checklists ordered by risk, each step linked to a free tool or official Australian Government guidance. It runs entirely in your web browser. Nothing you enter is sent anywhere.
+CyberGuidePost asks about 15 short questions, works out how comfortable you are with technology and what your business runs on, then gives you a personal plan: plain-English checklists ordered by risk, each step linked to a free tool or official Australian Government guidance. It runs entirely in your web browser. Nothing you enter is sent anywhere.
 
 | Field | Value |
 |---|---|
 | Document ID | RMAT-CYB-UM-001 (proposed) |
-| Version | 1.0 · December 2026 |
+| Version | 1.1 · December 2026 |
 | Date | 14 December 2026 |
 | Status | Release 1.0, ready for launch (see [docs/LAUNCH.md](docs/LAUNCH.md)); all 41 links checked against cyber.gov.au, business.gov.au and vendor pages on 14 December 2026 |
 | Owner | RMAT |
@@ -22,7 +22,7 @@ CyberCheck asks about 15 short questions, works out how comfortable you are with
 
 1. About this manual
 2. Acronyms and definitions
-3. Using CyberCheck
+3. Using CyberGuidePost
 4. Running or hosting it yourself
 5. How it works
 6. Keeping it current
@@ -32,7 +32,7 @@ CyberCheck asks about 15 short questions, works out how comfortable you are with
 ## 1. About this manual
 
 ### 1.1 Purpose
-Explains what CyberCheck does, how to use it, how to host it, and how to keep its checklists and links current.
+Explains what CyberGuidePost does, how to use it, how to host it, and how to keep its checklists and links current.
 
 ### 1.2 Audience
 - **Business users:** read sections 3 and 4.
@@ -57,15 +57,15 @@ Button and screen names appear in **bold**. Numbered lists are steps in order; b
 | MSP | Managed service provider: an outside IT provider |
 | SBCRS | Small Business Cyber Resilience Service, run by IDCARE, free for businesses with 19 or fewer staff |
 
-## 3. Using CyberCheck
+## 3. Using CyberGuidePost
 
-1. Open CyberCheck in a web browser.
+1. Open CyberGuidePost in a web browser.
 2. Select **Start the check** and answer the questions. If something is happening right now, answer **Yes** to the first question to see who to call.
 3. On the **Your level** screen, accept the suggested level (Starter, Confident or Technical) or pick another. The level only changes how steps are explained and which tools are offered.
 4. Select **Show my plan**. Start with **Owner summary: your next five steps**.
 5. Open each checklist, follow the steps, and tick each one off. Progress is saved in this browser.
 6. Select **Print or save as PDF** to give the plan to the owner, your IT provider or an insurer.
-7. Select **90-day reminder (calendar file)** and add it to your calendar. When it comes up, open CyberCheck in the same browser and update your answers.
+7. Select **90-day reminder (calendar file)** and add it to your calendar. When it comes up, open CyberGuidePost in the same browser and update your answers.
 
 **Where your data goes:** nowhere. Answers and ticks are stored in your browser's local storage on this device only. **Export my answers** saves a file you can keep; **Start over** clears everything.
 
@@ -89,9 +89,9 @@ Starters whose business would benefit from a more technical checklist can select
 
 ## 4. Running or hosting it yourself
 
-CyberCheck is a static web page with no server, build step or database. **Business users never need GitHub:** see [docs/SHARING.md](docs/SHARING.md) for the plain-English options.
+CyberGuidePost is a static web page with no server, build step or database. **Business users never need GitHub:** see [docs/SHARING.md](docs/SHARING.md) for the plain-English options.
 
-- **One file to share:** `dist/cybercheck.html` holds the whole wizard. Email it or share it from cloud storage; users double-click it and it opens in their browser, offline. Rebuild it after any change with `node tools/build-single-file.mjs`.
+- **One file to share:** `dist/cyberguidepost.html` holds the whole wizard. Email it or share it from cloud storage; users double-click it and it opens in their browser, offline. Rebuild it after any change with `node tools/build-single-file.mjs`.
 - **On your own computer:** download the repository (Code, then Download ZIP), unzip it, and open `index.html` in a browser. It works offline.
 - **Free hosting with GitHub Pages:** in the repository go to Settings, then Pages, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
 - **Any web server:** copy the files as they are. No configuration is needed.
@@ -113,8 +113,8 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 | `tools/validate-data.mjs` | Checks the data files for mistakes (unknown links, duplicate ids) |
 | `.github/workflows/checks.yml` | Runs the data check on every push and the link check every Monday |
 | `docs/LAUNCH.md` | Launch checklist and owner actions |
-| `tools/build-single-file.mjs` | Builds `dist/cybercheck.html`, the one-file version for sharing |
-| `docs/SHARING.md` | How to give CyberCheck to business users |
+| `tools/build-single-file.mjs` | Builds `dist/cyberguidepost.html`, the one-file version for sharing |
+| `docs/SHARING.md` | How to give CyberGuidePost to business users |
 | `data/rmat.js` | RMAT branding text, services list and the "From RAMA Technologies" notes |
 
 **Level:** five "about you" questions each score one point for **Yes**. 0 to 1 is Starter, 2 to 3 is Confident, 4 to 5 is Technical.
@@ -125,9 +125,9 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 
 ### Who makes it, and what RMAT does not do
 
-CyberCheck is a free tool from RAMA Technologies (Remote and Mobile Applications Technologies Pty Ltd). The page says plainly that **RAMA Technologies does not provide cyber security services** and that nothing in CyberCheck is for sale. It credits RMAT in the header, on the welcome screen, in an "About RAMA Technologies" section at the end of every plan, and on printed plans.
+CyberGuidePost is a free tool from RAMA Technologies (Remote and Mobile Applications Technologies Pty Ltd). The page says plainly that **RAMA Technologies does not provide cyber security services** and that nothing in CyberGuidePost is for sale. It credits RMAT in the header, on the welcome screen, in an "About RAMA Technologies" section at the end of every plan, and on printed plans.
 
-A few steps carry a short, clearly labelled **From RAMA Technologies** note about a related RMAT service (for example application development beside the website-updates step). Rules: at most one per checklist, never on screen in place of the free guidance, never printed with the steps. Wording and the services list live in `data/rmat.js`. A service can be switched off with `enabled: false`, which also hides its notes; rDBA is switched off until it is ready. Links to the RMAT website carry `utm_source=cybercheck` so RMAT can see visits that came from the tool; CyberCheck itself still sends no data anywhere.
+A few steps carry a short, clearly labelled **From RAMA Technologies** note about a related RMAT service (for example application development beside the website-updates step). Rules: at most one per checklist, never on screen in place of the free guidance, never printed with the steps. Wording and the services list live in `data/rmat.js`. A service can be switched off with `enabled: false`, which also hides its notes; rDBA is switched off until it is ready. Links to the RMAT website carry `utm_source=cyberguidepost` so RMAT can see visits that came from the tool; CyberGuidePost itself still sends no data anywhere.
 
 ## 6. Keeping it current
 
@@ -147,6 +147,7 @@ Checklists and links are plain data files, so you can suggest changes without to
 
 | Version | Date | Author | Summary |
 |---|---|---|---|
+| 1.1 | 14 December 2026 | RMAT | Product renamed from CyberCheck to CyberGuidePost (owner decision); single file is now `dist/cyberguidepost.html`; saved progress carries over |
 | 1.0.1 | 14 December 2026 | RMAT | rDBA mentions switched off until the product is ready (text kept in `data/rmat.js`) |
 | 1.0 | 14 December 2026 | RMAT | Release for launch: all 41 links verified, accessibility fixes (contrast), data validator, weekly automatic link check, favicon, launch checklist |
 | 0.3 | 14 December 2026 | RMAT | Stronger RAMA Technologies presence: header credit, welcome panel, About section, print credit; clear statement that RMAT does not provide cyber security services; labelled notes for rDBA and other RMAT services |
@@ -156,4 +157,4 @@ Checklists and links are plain data files, so you can suggest changes without to
 ---
 
 © 2026 Remote and Mobile Applications Technologies Pty Ltd. Released under the GNU AGPL-3.0.
-CyberCheck — Version 1.0
+CyberGuidePost — Version 1.1

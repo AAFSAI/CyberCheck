@@ -1,5 +1,5 @@
 /*
- * CyberCheck: wizard questions.
+ * CyberGuidePost: wizard questions.
  * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
  * SPDX-License-Identifier: AGPL-3.0-only
  *

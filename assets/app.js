@@ -1,5 +1,5 @@
 /*
- * CyberCheck: wizard app.
+ * CyberGuidePost: wizard app.
  * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
  * SPDX-License-Identifier: AGPL-3.0-only
  *
@@ -9,8 +9,8 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.1";
-  var STORE_KEY = "cybercheck.v1";
+  var VERSION = "1.1.0";
+  var STORE_KEY = "cybercheck.v1"; // pre-rename key, kept so saved progress still loads
   var CC = window.CC;
   var R = CC.RMAT;
   // Services switched off in data/rmat.js (enabled: false) are hidden, with their notes.
@@ -116,7 +116,7 @@
     render([
       el("section", { class: "card hero" }, [
         el("h1", { text: "Find out what to fix first, and which free tools to use" }),
-        el("p", { class: "lead", text: "Answer about 15 quick questions. CyberCheck works out your comfort level and your set-up, then gives you a personal plan: plain-English checklists, ordered by risk, with links to free tools and official Australian Government guidance." }),
+        el("p", { class: "lead", text: "Answer about 15 quick questions. CyberGuidePost works out your comfort level and your set-up, then gives you a personal plan: plain-English checklists, ordered by risk, with links to free tools and official Australian Government guidance." }),
         el("ul", { class: "ticks" }, [
           el("li", { text: "Takes under 10 minutes. No sign-up, no email." }),
           el("li", { text: "Private: your answers stay in this browser and are never sent anywhere." }),
@@ -128,7 +128,7 @@
             [resume ? "Start again from question 1" : "Start the check"]),
           resume ? el("button", { class: "btn", onclick: function () { state.screen = "plan"; save(); route(); } }, ["Go to my saved plan"]) : null
         ]),
-        el("p", { class: "small muted", text: "CyberCheck does not scan or test your systems. It is general guidance, not a certified assessment." })
+        el("p", { class: "small muted", text: "CyberGuidePost does not scan or test your systems. It is general guidance, not a certified assessment." })
       ]),
       el("section", { class: "card maker-card" }, [
         el("div", { class: "maker-head" }, [
@@ -306,7 +306,7 @@
       el("div", { class: "maker-head" }, [
         el("div", { class: "maker-badge", "aria-hidden": "true", text: "RT" }),
         el("div", {}, [
-          el("div", { class: "eyebrow", text: "Who made CyberCheck" }),
+          el("div", { class: "eyebrow", text: "Who made CyberGuidePost" }),
           el("h2", { text: R.shortName }),
           el("p", { class: "maker-line", text: R.tagline })
         ])
@@ -407,7 +407,7 @@
         el("button", { class: "btn", onclick: function () { state.screen = "q"; state.q = 0; save(); route(); } }, ["Edit answers"]),
         el("button", { class: "btn danger", onclick: resetAll }, ["Start over"])
       ]),
-      embedded ? el("p", { class: "small muted no-print", text: "You're viewing CyberCheck inside another page, which may block printing and file downloads. To use them, open CyberCheck in its own browser tab or from the downloaded file." }) : null
+      embedded ? el("p", { class: "small muted no-print", text: "You're viewing CyberGuidePost inside another page, which may block printing and file downloads. To use them, open CyberGuidePost in its own browser tab or from the downloaded file." }) : null
     ]);
 
     var summary = el("section", { class: "card summary" }, [
@@ -448,7 +448,7 @@
       el("button", { class: "btn", onclick: function () { state.showAll = !state.showAll; save(); showPlan(true); } }, [state.showAll ? "Hide them" : "Show them"])
     ]) : null;
 
-    var credit = el("p", { class: "print-only credit", text: "Prepared with CyberCheck, a free self-check tool from " + R.shortName + " (" + R.legalName + "), " + R.siteLabel + ". " + R.notCyber });
+    var credit = el("p", { class: "print-only credit", text: "Prepared with CyberGuidePost, a free self-check tool from " + R.shortName + " (" + R.legalName + "), " + R.siteLabel + ". " + R.notCyber });
     render([a.incident === "yes" ? urgentPanel() : null, header, summary, progress].concat(lists, [more, toolDirectory(), aboutRmat(), credit]));
     if (keepScroll) window.scrollTo(0, y); else focusMain();
   }
@@ -470,21 +470,21 @@
     var end = new Date(d); end.setDate(end.getDate() + 1);
     var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
     var ics = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CyberCheck//Self-check reminder//EN", "CALSCALE:GREGORIAN",
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CyberGuidePost//Self-check reminder//EN", "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
-      "UID:cybercheck-" + stamp + "@local",
+      "UID:cyberguidepost-" + stamp + "@local",
       "DTSTAMP:" + stamp,
       "DTSTART;VALUE=DATE:" + ymd(d),
       "DTEND;VALUE=DATE:" + ymd(end),
-      "SUMMARY:CyberCheck 90-day review",
-      "DESCRIPTION:Re-open CyberCheck in the same browser\\, update your answers and tick off progress. Test a backup restore while you're at it.",
+      "SUMMARY:CyberGuidePost 90-day review",
+      "DESCRIPTION:Re-open CyberGuidePost in the same browser\\, update your answers and tick off progress. Test a backup restore while you're at it.",
       "END:VEVENT", "END:VCALENDAR", ""
     ].join("\r\n");
-    download("cybercheck-reminder.ics", "text/calendar", ics);
+    download("cyberguidepost-reminder.ics", "text/calendar", ics);
   }
   function exportJson() {
-    var out = { tool: "CyberCheck", version: VERSION, exported: today(), level: level(), answers: state.answers, done: state.done };
-    download("cybercheck-answers-" + today() + ".json", "application/json", JSON.stringify(out, null, 2));
+    var out = { tool: "CyberGuidePost", version: VERSION, exported: today(), level: level(), answers: state.answers, done: state.done };
+    download("cyberguidepost-answers-" + today() + ".json", "application/json", JSON.stringify(out, null, 2));
   }
   function resetAll() {
     if (!app.querySelector(".confirm-reset")) {

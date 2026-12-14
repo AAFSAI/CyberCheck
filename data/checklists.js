@@ -1,5 +1,5 @@
 /*
- * CyberCheck: the nine Phase 1 checklists (outline v0.3, section 8).
+ * CyberGuidePost: the nine Phase 1 checklists (outline v0.3, section 8).
  * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
  * SPDX-License-Identifier: AGPL-3.0-only
  *

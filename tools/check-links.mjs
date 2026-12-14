@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * CyberCheck link checker.
+ * CyberGuidePost link checker.
  * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
  * SPDX-License-Identifier: AGPL-3.0-only
  *
@@ -18,7 +18,7 @@ const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(root + "data/links.js", "utf8"), sandbox);
 const links = sandbox.window.CC.LINKS;
 
-const UA = "Mozilla/5.0 (compatible; CyberCheck-link-checker)";
+const UA = "Mozilla/5.0 (compatible; CyberGuidePost-link-checker)";
 async function check(url) {
   for (const method of ["HEAD", "GET"]) {
     try {

@@ -1,11 +1,11 @@
 /*
- * CyberCheck: who built it, and RMAT's other services.
+ * CyberGuidePost: who built it, and RMAT's other services.
  * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
  * SPDX-License-Identifier: AGPL-3.0-only
  *
  * Kept as data so the wording can change without touching app code.
  * Rules (owner direction, 14 December 2026):
- *  - CyberCheck stays free with no paywall, sign-up or data capture.
+ *  - CyberGuidePost stays free with no paywall, sign-up or data capture.
  *  - Say plainly that RMAT does NOT provide cyber security services.
  *  - Mentions of RMAT's other services are clearly labelled "From RAMA
  *    Technologies", sit beside relevant steps only, and never replace or
@@ -19,7 +19,7 @@ window.CC = window.CC || {};
 
 (function () {
   var SITE = "https://www.ramatechnologies.com.au/";
-  var REF = "?utm_source=cybercheck&utm_medium=referral";
+  var REF = "?utm_source=cyberguidepost&utm_medium=referral";
 
   window.CC.RMAT = {
     shortName: "RAMA Technologies",
@@ -29,9 +29,9 @@ window.CC = window.CC || {};
     siteLabel: "ramatechnologies.com.au",
     email: "info@ramatechnologies.com.au",
 
-    whyWeBuiltIt: "We built CyberCheck because AI-driven attacks now hit Australian small businesses every day, and the free help that exists is scattered. We give it away so every business can make a start.",
+    whyWeBuiltIt: "We built CyberGuidePost because AI-driven attacks now hit Australian small businesses every day, and the free help that exists is scattered. We give it away so every business can make a start.",
 
-    notCyber: "RAMA Technologies does not provide cyber security services, such as security assessments, monitoring or incident response, and nothing in CyberCheck is for sale. For hands-on cyber help, use the free government services listed here or a qualified cyber security provider.",
+    notCyber: "RAMA Technologies does not provide cyber security services, such as security assessments, monitoring or incident response, and nothing in CyberGuidePost is for sale. For hands-on cyber help, use the free government services listed here or a qualified cyber security provider.",
 
     // Services, from ramatechnologies.com.au (14 December 2026), plus rDBA.
     services: [

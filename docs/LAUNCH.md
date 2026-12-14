@@ -1,4 +1,4 @@
-# Launch checklist: CyberCheck 1.0
+# Launch checklist: CyberGuidePost 1.0
 
 Status as at 14 December 2026.
 
@@ -11,7 +11,7 @@ Status as at 14 December 2026.
 | Accessibility scan (axe-core, WCAG 2 A and AA) on welcome, question and full plan screens | No violations after contrast fixes |
 | End-to-end test in a browser: question flow, level change, ticks saved after reload, print layout, phone width | Passed |
 | Privacy: no cookies, analytics, fonts or scripts from other sites; Content Security Policy blocks all network requests | In place |
-| Single-file version (`dist/cybercheck.html`) opens by double-click and works offline | Passed |
+| Single-file version (`dist/cyberguidepost.html`) opens by double-click and works offline | Passed |
 | Weekly automatic link check (GitHub Actions, Mondays 9am AEST) | Added in `.github/workflows/checks.yml` |
 | RAMA Technologies branding; "does not provide cyber security services" statement | On every screen footer, welcome, plan and printout |
 
@@ -19,9 +19,9 @@ Status as at 14 December 2026.
 
 1. **Make the repository public** (Settings, General, Danger Zone, Change visibility). AGPL-3.0 open source expects public code, and free GitHub Pages needs it.
 2. **Turn on GitHub Pages** (Settings, Pages, Deploy from a branch, `main`, `/ (root)`). The public link becomes `https://aafsai.github.io/CyberCheck/`.
-3. **Confirm the product name** "CyberCheck" (working name in the strategy doc) and the document ID RMAT-CYB-UM-001.
+3. **Confirm the product name** "CyberGuidePost" (working name in the strategy doc) and the document ID RMAT-CYB-UM-001.
 4. **Decide on a legal review** of the disclaimer and the "only scan what you own" wording (strategy doc section 7 recommends one before public release).
-5. **Optional:** add a CyberCheck page or link on ramatechnologies.com.au, and an rDBA page so the rDBA notes can link to it directly.
+5. **Optional:** add a CyberGuidePost page or link on ramatechnologies.com.au, and an rDBA page so the rDBA notes can link to it directly.
 
 ## After launch
 
