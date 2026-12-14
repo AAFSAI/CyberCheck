@@ -9,7 +9,7 @@ CyberGuidePost asks about 15 short questions, works out how comfortable you are 
 | Field | Value |
 |---|---|
 | Document ID | RMAT-CYB-UM-001 (proposed) |
-| Version | 1.1 · December 2026 |
+| Version | 1.2 · December 2026 |
 | Date | 14 December 2026 |
 | Status | Release 1.0, ready for launch (see [docs/LAUNCH.md](docs/LAUNCH.md)); all 41 links checked against cyber.gov.au, business.gov.au and vendor pages on 14 December 2026 |
 | Owner | RMAT |
@@ -114,6 +114,8 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 | `.github/workflows/checks.yml` | Runs the data check on every push and the link check every Monday |
 | `docs/LAUNCH.md` | Launch checklist and owner actions |
 | `tools/build-single-file.mjs` | Builds `dist/cyberguidepost.html`, the one-file version for sharing |
+| `data/legal.js` | Terms of Use (RMAT-CYB-TC-001 Part A) and Privacy Notice text shown in the app |
+| `docs/PRIVACY.md` | Privacy Notice (RMAT-CYB-PN-001) |
 | `docs/SHARING.md` | How to give CyberGuidePost to business users |
 | `data/rmat.js` | RMAT branding text, services list and the "From RAMA Technologies" notes |
 
@@ -147,6 +149,7 @@ Checklists and links are plain data files, so you can suggest changes without to
 
 | Version | Date | Author | Summary |
 |---|---|---|---|
+| 1.2 | 14 December 2026 | RMAT | Terms of Use acceptance checkbox (Start stays disabled until ticked; acceptance saved on the device and asked again when the terms version changes), in-app Terms of Use v0.4 and Privacy Notice v0.1, Part B footer, printed report notice and footer |
 | 1.1 | 14 December 2026 | RMAT | Product renamed from CyberCheck to CyberGuidePost (owner decision); single file is now `dist/cyberguidepost.html`; saved progress carries over |
 | 1.0.1 | 14 December 2026 | RMAT | rDBA mentions switched off until the product is ready (text kept in `data/rmat.js`) |
 | 1.0 | 14 December 2026 | RMAT | Release for launch: all 41 links verified, accessibility fixes (contrast), data validator, weekly automatic link check, favicon, launch checklist |
@@ -157,4 +160,4 @@ Checklists and links are plain data files, so you can suggest changes without to
 ---
 
 © 2026 Remote and Mobile Applications Technologies Pty Ltd. Released under the GNU AGPL-3.0.
-CyberGuidePost — Version 1.1
+CyberGuidePost — Version 1.2

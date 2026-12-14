@@ -20,7 +20,7 @@ Status as at 14 December 2026.
 1. **Make the repository public** (Settings, General, Danger Zone, Change visibility). AGPL-3.0 open source expects public code, and free GitHub Pages needs it.
 2. **Turn on GitHub Pages** (Settings, Pages, Deploy from a branch, `main`, `/ (root)`). The public link becomes `https://aafsai.github.io/CyberCheck/`.
 3. **Confirm the product name** "CyberGuidePost" (working name in the strategy doc) and the document ID RMAT-CYB-UM-001.
-4. **Decide on a legal review** of the disclaimer and the "only scan what you own" wording (strategy doc section 7 recommends one before public release).
+4. **Solicitor review** of the Terms of Use v0.4 (RMAT-CYB-TC-001) and Privacy Notice v0.1 (RMAT-CYB-PN-001), especially the AUD 10 liability cap (clause 17), the indemnity (clause 18) and the ACL section 64A clause (16). The app already shows both and requires the "I agree" tick before use.
 5. **Optional:** add a CyberGuidePost page or link on ramatechnologies.com.au, and an rDBA page so the rDBA notes can link to it directly.
 
 ## After launch

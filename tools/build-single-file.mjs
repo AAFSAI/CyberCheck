@@ -25,8 +25,8 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, src) =>
 // code but still blocks every network request.
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,
   `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">`);
-html = html.replace('<a href="LICENSE">GNU AGPL-3.0</a>',
-  '<a href="https://github.com/AAFSAI/CyberCheck/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPL-3.0</a>');
+html = html.replaceAll('<a href="LICENSE">',
+  '<a href="https://github.com/AAFSAI/CyberCheck/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">');
 
 mkdirSync(root + "dist", { recursive: true });
 writeFileSync(root + "dist/cyberguidepost.html", html);
