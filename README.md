@@ -115,6 +115,7 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 | `docs/LAUNCH.md` | Launch checklist and owner actions |
 | `tools/build-single-file.mjs` | Builds `dist/cyberguidepost.html`, the one-file version for sharing |
 | `docs/SHARING.md` | How to give CyberGuidePost to business users |
+| `docs/PILOT-FEEDBACK.md` | Feedback questions for pilot businesses |
 | `data/rmat.js` | RMAT branding text, services list and the "From RAMA Technologies" notes |
 
 **Level:** five "about you" questions each score one point for **Yes**. 0 to 1 is Starter, 2 to 3 is Confident, 4 to 5 is Technical.
