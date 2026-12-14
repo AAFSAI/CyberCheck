@@ -43,7 +43,7 @@ main { padding: 24px 0 40px; outline: none; }
 .ticks { padding-left: 0; list-style: none; }
 .ticks li { padding-left: 1.6em; position: relative; margin: .3em 0; }
 .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: bold; }
-.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--teal); font-weight: bold; }
+.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: #1E6B6B; font-weight: bold; }
 
 .btn { font: inherit; font-size: 1rem; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
 .btn:hover { border-color: var(--blue); }
@@ -78,7 +78,7 @@ main { padding: 24px 0 40px; outline: none; }
 .cl-progress { list-style: none; padding: 0; margin: 0; }
 .cl-progress li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .status { align-self: center; flex: none; font-size: .85rem; padding: 2px 10px; border-radius: 99px; white-space: nowrap; }
-.st-none { background: var(--nonebg); color: var(--grey); }
+.st-none { background: var(--nonebg); color: #4B5563; }
 .st-prog { background: var(--progbg); color: #8A4A12; }
 .st-done { background: var(--okbg); color: var(--ok); }
 

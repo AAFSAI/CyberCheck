@@ -9,9 +9,9 @@ CyberCheck asks about 15 short questions, works out how comfortable you are with
 | Field | Value |
 |---|---|
 | Document ID | RMAT-CYB-UM-001 (proposed) |
-| Version | 0.3 · December 2026 |
+| Version | 1.0 · December 2026 |
 | Date | 14 December 2026 |
-| Status | Phase 1 first working version; links checked against cyber.gov.au, business.gov.au and vendor pages as at 14 December 2026 |
+| Status | Release 1.0, ready for launch (see [docs/LAUNCH.md](docs/LAUNCH.md)); all 41 links checked against cyber.gov.au, business.gov.au and vendor pages on 14 December 2026 |
 | Owner | RMAT |
 | Classification | Public |
 | Audience / applies to | Anyone who looks after IT in an Australian business of 1 to 200 staff; contributors |
@@ -110,6 +110,9 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 | `data/tools.js` | Free tool directory by area and level |
 | `data/links.js` | Every external link, with its owner and last-checked date |
 | `tools/check-links.mjs` | Link checker |
+| `tools/validate-data.mjs` | Checks the data files for mistakes (unknown links, duplicate ids) |
+| `.github/workflows/checks.yml` | Runs the data check on every push and the link check every Monday |
+| `docs/LAUNCH.md` | Launch checklist and owner actions |
 | `tools/build-single-file.mjs` | Builds `dist/cybercheck.html`, the one-file version for sharing |
 | `docs/SHARING.md` | How to give CyberCheck to business users |
 | `data/rmat.js` | RMAT branding text, services list and the "From RAMA Technologies" notes |
@@ -144,6 +147,7 @@ Checklists and links are plain data files, so you can suggest changes without to
 
 | Version | Date | Author | Summary |
 |---|---|---|---|
+| 1.0 | 14 December 2026 | RMAT | Release for launch: all 41 links verified, accessibility fixes (contrast), data validator, weekly automatic link check, favicon, launch checklist |
 | 0.3 | 14 December 2026 | RMAT | Stronger RAMA Technologies presence: header credit, welcome panel, About section, print credit; clear statement that RMAT does not provide cyber security services; labelled notes for rDBA and other RMAT services |
 | 0.2 | 14 December 2026 | RMAT | Added the single-file version (`dist/cybercheck.html`) and plain-English sharing guide for non-technical users |
 | 0.1 | 14 December 2026 | RMAT | First working version of the Phase 1 wizard: level questions, nine checklists, Essential Eight progress, tool directory, print and calendar reminder |
@@ -151,4 +155,4 @@ Checklists and links are plain data files, so you can suggest changes without to
 ---
 
 © 2026 Remote and Mobile Applications Technologies Pty Ltd. Released under the GNU AGPL-3.0.
-CyberCheck — Version 0.3
+CyberCheck — Version 1.0

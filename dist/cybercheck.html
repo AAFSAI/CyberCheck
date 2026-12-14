@@ -17,6 +17,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Free, private, step-by-step cyber security self-check for Australian small and medium businesses.">
   <title>CyberCheck: free cyber security self-check for Australian businesses</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F3A5F'/%3E%3Cpath d='M18 33l9 9 19-21' stroke='%232E8B8B' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
 /*
  * CyberCheck styles. RMAT palette: Navy #1F3A5F, Blue #2E6FA7, Teal #2E8B8B,
@@ -63,7 +64,7 @@ main { padding: 24px 0 40px; outline: none; }
 .ticks { padding-left: 0; list-style: none; }
 .ticks li { padding-left: 1.6em; position: relative; margin: .3em 0; }
 .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: bold; }
-.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--teal); font-weight: bold; }
+.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: #1E6B6B; font-weight: bold; }
 
 .btn { font: inherit; font-size: 1rem; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
 .btn:hover { border-color: var(--blue); }
@@ -98,7 +99,7 @@ main { padding: 24px 0 40px; outline: none; }
 .cl-progress { list-style: none; padding: 0; margin: 0; }
 .cl-progress li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .status { align-self: center; flex: none; font-size: .85rem; padding: 2px 10px; border-radius: 99px; white-space: nowrap; }
-.st-none { background: var(--nonebg); color: var(--grey); }
+.st-none { background: var(--nonebg); color: #4B5563; }
 .st-prog { background: var(--progbg); color: #8A4A12; }
 .st-done { background: var(--okbg); color: var(--ok); }
 
@@ -930,8 +931,8 @@ window.CC = window.CC || {};
         { id: "s-socials", title: "Review what the business and key staff share publicly",
           why: "Org charts, voices and travel plans help criminals build convincing scams.", how: "Check the website and social accounts for details that help impersonation.",
           time: "30 min", who: "You", priority: 3, links: ["sbAI"] },
-        { id: "s-scamwatch", title: "Subscribe to Scamwatch alerts",
-          why: "Free warnings about scams currently hitting Australians.", how: "Sign up on the Scamwatch website.",
+        { id: "s-scamwatch", title: "Check Scamwatch's news and alerts once a month",
+          why: "Free warnings about scams currently hitting Australians.", how: "Bookmark the Scamwatch news and alerts page, or follow Scamwatch on social media, and share anything relevant with staff.",
           time: "5 min", who: "You", priority: 3, links: ["scamwatch"] },
         { id: "s-medium", title: "Read ASD's AI-enabled attacks guidance for medium-sized businesses with your managers",
           why: "AI lets attackers find and exploit weaknesses faster; this guide sets out what medium businesses should do about it.", how: "Pick three actions to adopt this quarter.",
@@ -1208,7 +1209,7 @@ window.CC = window.CC || {};
 (function () {
   "use strict";
 
-  var VERSION = "0.3.1";
+  var VERSION = "1.0.0";
   var STORE_KEY = "cybercheck.v1";
   var CC = window.CC;
   var R = CC.RMAT;
@@ -1479,7 +1480,7 @@ window.CC = window.CC || {};
     if (!h || hooksShown.__done[itemId] === false) return null;
     var svc = R.services.filter(function (x) { return x.id === h.service; })[0];
     if (!svc) return null;
-    return el("aside", { class: "hook no-print" }, [
+    return el("div", { class: "hook no-print", role: "note" }, [
       el("span", { class: "hook-label", text: "From " + R.shortName }),
       el("span", { text: " " + h.text + " " }),
       el("a", { href: R.site, target: "_blank", rel: "noopener noreferrer" }, ["Learn about " + svc.name.split(":")[0]])

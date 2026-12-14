@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.3.1";
+  var VERSION = "1.0.0";
   var STORE_KEY = "cybercheck.v1";
   var CC = window.CC;
   var R = CC.RMAT;
@@ -280,7 +280,7 @@
     if (!h || hooksShown.__done[itemId] === false) return null;
     var svc = R.services.filter(function (x) { return x.id === h.service; })[0];
     if (!svc) return null;
-    return el("aside", { class: "hook no-print" }, [
+    return el("div", { class: "hook no-print", role: "note" }, [
       el("span", { class: "hook-label", text: "From " + R.shortName }),
       el("span", { text: " " + h.text + " " }),
       el("a", { href: R.site, target: "_blank", rel: "noopener noreferrer" }, ["Learn about " + svc.name.split(":")[0]])

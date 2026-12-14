@@ -1,0 +1,20 @@
+name: Checks
+# Validates the data files on every push, and checks every external link
+# weekly (Monday 9am AEST) so stale links are caught early.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 23 * * 0"
+  workflow_dispatch:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/validate-data.mjs
+      - run: node tools/check-links.mjs
+        continue-on-error: ${{ github.event_name != 'schedule' }}
