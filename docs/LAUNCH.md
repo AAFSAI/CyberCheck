@@ -20,7 +20,7 @@ Status as at 14 December 2026.
 1. ~~Make the repository public~~ Done: confirmed public on 14 December 2026.
 2. ~~Turn on GitHub Pages~~ Done 14 December 2026: live at https://aafsai.github.io/CyberCheck/.
 3. **Confirm the product name** "CyberGuidePost" (working name in the strategy doc) and the document ID RMAT-CYB-UM-001.
-4. **Decide on a legal review** of the disclaimer and the "only scan what you own" wording (strategy doc section 7 recommends one before public release).
+4. **Solicitor review** of the Terms of Use v0.4 (RMAT-CYB-TC-001) and Privacy Notice v0.1 (RMAT-CYB-PN-001), especially the AUD 10 liability cap (clause 17), the indemnity (clause 18) and the ACL section 64A clause (16). The app already shows both and requires the "I agree" tick before use.
 5. **Check the live link** on a phone and a laptop: run the check end to end, print the plan, and download the 90-day reminder.
 6. **Fill in the repository's About box:** the live link in the Website field, and topics `cyber-security`, `small-business`, `australia`, `essential-eight`.
 7. **Optional:** add a CyberGuidePost page or link on ramatechnologies.com.au. rDBA is on hold (owner, 14 December 2026), so no rDBA page is needed for launch.
