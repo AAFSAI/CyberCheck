@@ -9,9 +9,12 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.1.0";
+  var VERSION = "1.2.0";
   var STORE_KEY = "cybercheck.v1"; // pre-rename key, kept so saved progress still loads
+  var TERMS_KEY = "cyberguidepost.terms"; // acceptance record (terms version, app version, time)
   var CC = window.CC;
+  var L = CC.LEGAL;
+  var SITE_URL = "https://aafsai.github.io/CyberCheck/";
   var R = CC.RMAT;
   // Services switched off in data/rmat.js (enabled: false) are hidden, with their notes.
   R.services = R.services.filter(function (x) { return x.enabled !== false; });
@@ -34,6 +37,31 @@
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* private mode: keep in memory */ }
   }
+  // Terms acceptance (RMAT-CYB-TC-001 clause 2). Kept on this device only.
+  function acceptance() {
+    var a = null;
+    try { a = JSON.parse(localStorage.getItem(TERMS_KEY)); } catch (e) { /* storage unavailable */ }
+    a = a || memAccept;
+    return a && a.terms === L.termsVersion ? a : null;
+  }
+  var memAccept = null;
+  function recordAcceptance() {
+    var rec = { terms: L.termsVersion, app: VERSION, at: new Date().toISOString() };
+    memAccept = rec;
+    try { localStorage.setItem(TERMS_KEY, JSON.stringify(rec)); } catch (e) { /* private mode: keep in memory */ }
+  }
+  function niceDate(iso) {
+    try { return new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso.slice(0, 10); }
+  }
+  function legalLinks() {
+    return el("p", { class: "legal-links small" }, [
+      el("a", { href: "#terms" }, ["Terms of Use"]), " · ",
+      el("a", { href: "#privacy" }, ["Privacy Notice"]), " · ",
+      el("a", { href: "https://github.com/AAFSAI/CyberCheck/blob/main/LICENSE", target: "_blank", rel: "noopener noreferrer" }, ["Open-source Licence"]), " · ",
+      el("a", { href: "https://github.com/AAFSAI/CyberCheck", target: "_blank", rel: "noopener noreferrer" }, ["Corresponding Source"])
+    ]);
+  }
+
   function today() { return new Date().toISOString().slice(0, 10); }
 
   // ---------------------------------------------------------------- helpers
@@ -123,12 +151,7 @@
           el("li", { text: "Free and open source. No paid tier, no sales pitch." }),
           el("li", { text: "Built around ASD's Essential Eight and cyber.gov.au advice." })
         ]),
-        el("div", { class: "actions" }, [
-          el("button", { class: "btn primary", onclick: function () { state.screen = "q"; state.q = 0; save(); route(); } },
-            [resume ? "Start again from question 1" : "Start the check"]),
-          resume ? el("button", { class: "btn", onclick: function () { state.screen = "plan"; save(); route(); } }, ["Go to my saved plan"]) : null
-        ]),
-        el("p", { class: "small muted", text: "CyberGuidePost does not scan or test your systems. It is general guidance, not a certified assessment." })
+        termsBlock(resume)
       ]),
       el("section", { class: "card maker-card" }, [
         el("div", { class: "maker-head" }, [
@@ -138,6 +161,63 @@
         el("p", { class: "small muted", text: R.notCyber })
       ])
     ]);
+    focusMain();
+  }
+
+  function termsBlock(resume) {
+    var acc = acceptance();
+    var startBtn = el("button", { class: "btn primary", disabled: !acc, onclick: go("q") },
+      [resume ? "Start again from question 1" : "Start CyberGuidePost"]);
+    var planBtn = resume ? el("button", { class: "btn", disabled: !acc, onclick: go("plan") }, ["Go to my saved plan"]) : null;
+    function go(screen) {
+      return function () {
+        if (!acceptance()) { if (!box.checked) return; recordAcceptance(); }
+        state.screen = screen; if (screen === "q") state.q = 0; save(); route();
+      };
+    }
+    var box = el("input", { type: "checkbox", id: "accept-terms", checked: !!acc, onchange: function (e) {
+      startBtn.disabled = !e.target.checked; if (planBtn) planBtn.disabled = !e.target.checked;
+    } });
+    return el("div", { class: "terms-block" }, [
+      el("p", { class: "notice", text: "CyberGuidePost is a facilitation and planning tool. It does not assess, test, certify, monitor or secure your systems. Outputs reflect your own unverified answers. Do not rely on them as evidence of cybersecurity protection, control effectiveness or compliance. RAMA Technologies does not provide cybersecurity services. " + L.noLiability }),
+      acc
+        ? el("p", { class: "small accepted" }, ["You accepted the Terms of Use (version " + acc.terms + ") on " + niceDate(acc.at) + "."])
+        : el("label", { class: "accept", for: "accept-terms" }, [box, el("span", { text: " I have read and agree to the Terms of Use and acknowledge the limitations of CyberGuidePost." })]),
+      legalLinks(),
+      el("div", { class: "actions" }, [startBtn, planBtn]),
+      el("p", { class: "small muted", text: "Free to use." })
+    ]);
+  }
+
+  function showLegal(which) {
+    var nodes = [];
+    if (which === "privacy") {
+      var P = L.privacy;
+      nodes.push(el("div", { class: "eyebrow", text: P.id + " · Version " + P.version + " · " + P.date }));
+      nodes.push(el("h1", { text: "CyberGuidePost Privacy Notice" }));
+      nodes.push(el("p", { class: "lead", text: P.intro }));
+      P.sections.forEach(function (sec) {
+        nodes.push(el("h2", { text: sec[0] }));
+        sec[1].forEach(function (t) { nodes.push(el("p", { text: t })); });
+      });
+    } else {
+      nodes.push(el("div", { class: "eyebrow", text: L.termsId + " · Version " + L.termsVersion + " · " + L.termsDate }));
+      nodes.push(el("h1", { text: "Terms of Use, Disclaimer and Limitation of Liability" }));
+      nodes.push(el("p", { class: "lead", text: "Remote and Mobile Applications Technologies Pty Ltd (RAMA Technologies). CyberGuidePost is free of charge." }));
+      nodes.push(el("p", { class: "important" }, [el("strong", { text: L.important })]));
+      L.terms.forEach(function (g) {
+        nodes.push(el("h2", { text: g.group }));
+        g.clauses.forEach(function (c) {
+          nodes.push(el("h3", { text: c.title }));
+          c.paras.forEach(function (t) { nodes.push(el("p", { text: t })); });
+        });
+      });
+    }
+    nodes.push(el("div", { class: "actions no-print" }, [
+      el("button", { class: "btn primary", onclick: function () { history.replaceState(null, "", location.pathname + location.search); route(); } }, ["Back"]),
+      el("button", { class: "btn", onclick: function () { window.print(); } }, ["Print or save as PDF"])
+    ]));
+    render([el("section", { class: "card legal" }, nodes)]);
     focusMain();
   }
 
@@ -448,8 +528,15 @@
       el("button", { class: "btn", onclick: function () { state.showAll = !state.showAll; save(); showPlan(true); } }, [state.showAll ? "Hide them" : "Show them"])
     ]) : null;
 
+    var acc = acceptance();
+    var cover = el("section", { class: "print-only report-cover" }, [
+      el("p", {}, [el("strong", { text: "CyberGuidePost guidance and action plan" })]),
+      el("p", { text: "Self-reported information. Security effectiveness has not been independently verified." }),
+      el("p", { text: "Use this report for planning. Do not rely on it as evidence that systems are secure, controls are effective, or legal, regulatory, contractual, insurance or industry requirements are met. Obtain independent assessment and verification as needed. Review this report for sensitive information before sharing. Mandatory legal rights and remedies are preserved." })
+    ]);
+    var pfoot = el("div", { class: "print-only report-footer", text: "CyberGuidePost · Self-reported and unverified · Planning use only · Report generated " + niceDate(new Date().toISOString()) + " · App " + VERSION + " · Terms " + (acc ? acc.terms : L.termsVersion) + " · " + SITE_URL + "#terms" });
     var credit = el("p", { class: "print-only credit", text: "Prepared with CyberGuidePost, a free self-check tool from " + R.shortName + " (" + R.legalName + "), " + R.siteLabel + ". " + R.notCyber });
-    render([a.incident === "yes" ? urgentPanel() : null, header, summary, progress].concat(lists, [more, toolDirectory(), aboutRmat(), credit]));
+    render([cover, a.incident === "yes" ? urgentPanel() : null, header, summary, progress].concat(lists, [more, toolDirectory(), aboutRmat(), credit, pfoot]));
     if (keepScroll) window.scrollTo(0, y); else focusMain();
   }
 
@@ -500,6 +587,9 @@
 
   // ---------------------------------------------------------------- router
   function route() {
+    var h = location.hash.replace("#", "");
+    if (h === "terms" || h === "privacy") return showLegal(h);
+    if (!acceptance()) return showWelcome();
     switch (state.screen) {
       case "q": return showQuestion();
       case "urgent": return showUrgent();
@@ -508,5 +598,9 @@
       default: return showWelcome();
     }
   }
+  window.addEventListener("hashchange", function () {
+    var h = location.hash.replace("#", "");
+    if (h === "terms" || h === "privacy" || h === "") route();
+  });
   route();
 })();
