@@ -9,9 +9,10 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.2.0";
+  var VERSION = "0.3.0";
   var STORE_KEY = "cybercheck.v1";
   var CC = window.CC;
+  var R = CC.RMAT;
   var app = document.getElementById("app");
   var embedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
   document.getElementById("app-version").textContent = VERSION;
@@ -123,6 +124,13 @@
           resume ? el("button", { class: "btn", onclick: function () { state.screen = "plan"; save(); route(); } }, ["Go to my saved plan"]) : null
         ]),
         el("p", { class: "small muted", text: "CyberCheck does not scan or test your systems. It is general guidance, not a certified assessment." })
+      ]),
+      el("section", { class: "card maker-card" }, [
+        el("div", { class: "maker-head" }, [
+          el("div", { class: "maker-badge", "aria-hidden": "true", text: "RT" }),
+          el("div", {}, [el("div", { class: "eyebrow", text: "Free from " + R.shortName }), el("p", { class: "maker-line", text: R.whyWeBuiltIt })])
+        ]),
+        el("p", { class: "small muted", text: R.notCyber })
       ])
     ]);
     focusMain();
@@ -258,8 +266,54 @@
         el("p", { class: "why" }, [el("strong", { text: "Why: " }), it.why]),
         el("p", { class: "how" }, [el("strong", { text: "How: " }), howFor(it)]),
         el("div", { class: "meta" }, meta),
-        links.length ? el("ul", { class: "links" }, links.map(function (a) { return el("li", {}, [a]); })) : null
+        links.length ? el("ul", { class: "links" }, links.map(function (a) { return el("li", {}, [a]); })) : null,
+        hookNode(it.id)
       ])
+    ]);
+  }
+
+  // A clearly labelled note about a related RMAT service (never a cyber service).
+  // Only the first matching step in each checklist shows one.
+  var hooksShown = { __done: {} };
+  function hookNode(itemId) {
+    var h = R.hooks[itemId];
+    if (!h || hooksShown.__done[itemId] === false) return null;
+    var svc = R.services.filter(function (x) { return x.id === h.service; })[0];
+    if (!svc) return null;
+    return el("aside", { class: "hook no-print" }, [
+      el("span", { class: "hook-label", text: "From " + R.shortName }),
+      el("span", { text: " " + h.text + " " }),
+      el("a", { href: R.site, target: "_blank", rel: "noopener noreferrer" }, ["Learn about " + svc.name.split(":")[0]])
+    ]);
+  }
+  function pickHooks(shown) {
+    // allow at most one hook per checklist
+    var allowed = {};
+    shown.forEach(function (x) {
+      var first = x.items.filter(function (it) { return R.hooks[it.id]; })[0];
+      x.items.forEach(function (it) { if (R.hooks[it.id]) allowed[it.id] = first && first.id === it.id; });
+    });
+    hooksShown = { __done: allowed };
+  }
+
+  function aboutRmat() {
+    return el("section", { class: "card about-rmat", id: "about" }, [
+      el("div", { class: "maker-head" }, [
+        el("div", { class: "maker-badge", "aria-hidden": "true", text: "RT" }),
+        el("div", {}, [
+          el("div", { class: "eyebrow", text: "Who made CyberCheck" }),
+          el("h2", { text: R.shortName }),
+          el("p", { class: "maker-line", text: R.tagline })
+        ])
+      ]),
+      el("p", { text: R.whyWeBuiltIt }),
+      el("div", { class: "callout" }, [el("strong", { text: "Please note: " }), R.notCyber]),
+      el("h3", { text: "What we do" }),
+      el("ul", { class: "services" }, R.services.map(function (svc) {
+        return el("li", {}, [el("strong", { text: svc.name }), el("span", { text: svc.text })]);
+      })),
+      el("p", {}, ["Find out more at ", el("a", { href: R.site, target: "_blank", rel: "noopener noreferrer" }, [R.siteLabel]),
+        " or email ", el("span", { class: "nowrap", text: R.email }), "."])
     ]);
   }
 
@@ -370,6 +424,7 @@
       e8Table(p)
     ]);
 
+    pickHooks(shown);
     var lists = shown.map(function (x, i) {
       var s = statusOf(x.items);
       var d = el("details", { class: "card checklist", id: "cl-" + x.cl.id, open: first ? (i === 0) : !!openIds["cl-" + x.cl.id] }, [
@@ -388,7 +443,8 @@
       el("button", { class: "btn", onclick: function () { state.showAll = !state.showAll; save(); showPlan(true); } }, [state.showAll ? "Hide them" : "Show them"])
     ]) : null;
 
-    render([a.incident === "yes" ? urgentPanel() : null, header, summary, progress].concat(lists, [more, toolDirectory()]));
+    var credit = el("p", { class: "print-only credit", text: "Prepared with CyberCheck, a free self-check tool from " + R.shortName + " (" + R.legalName + "), " + R.siteLabel + ". " + R.notCyber });
+    render([a.incident === "yes" ? urgentPanel() : null, header, summary, progress].concat(lists, [more, toolDirectory(), aboutRmat(), credit]));
     if (keepScroll) window.scrollTo(0, y); else focusMain();
   }
 

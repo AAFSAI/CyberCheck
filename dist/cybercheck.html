@@ -126,6 +126,23 @@ details.checklist[open] summary::before { content: "▾"; }
 .links li { margin: .2em 0; }
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px; }
 
+.brand-name .by { font-family: Calibri, Carlito, "Segoe UI", system-ui, sans-serif; font-size: .9rem; font-weight: normal; opacity: .9; margin-left: 4px; }
+.brand-name .by a { color: #fff; }
+.maker-card { border-left: 5px solid var(--amber); }
+.maker-head { display: flex; gap: 14px; align-items: center; }
+.maker-badge { flex: none; width: 52px; height: 52px; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; font-family: Cambria, Georgia, serif; font-weight: bold; font-size: 1.2rem; border-bottom: 4px solid var(--amber); }
+.maker-line { margin: .2em 0; font-size: 1.05rem; color: var(--navy); }
+.about-rmat { background: linear-gradient(0deg, #fff, #fff), var(--card); border-top: 5px solid var(--navy); }
+.about-rmat h2 { margin: 0; }
+.about-rmat .callout { background: var(--nonebg); border-left: 4px solid var(--navy); }
+.services { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 22px; }
+.services li { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
+.services strong { color: var(--navy); }
+.hook { margin-top: 10px; padding: 10px 12px; background: #F7F2EC; border-left: 3px solid var(--amber); border-radius: 6px; font-size: .92rem; }
+.hook-label { font-weight: bold; color: #8A4A12; text-transform: none; }
+.nowrap { white-space: nowrap; }
+.print-only { display: none; }
+.maker { margin-bottom: .4em; }
 .site-footer { background: #fff; border-top: 1px solid var(--line); padding: 18px 0 28px; font-size: .92rem; }
 
 @media (max-width: 560px) {
@@ -144,6 +161,9 @@ details.checklist[open] summary::before { content: "▾"; }
   a { color: var(--text); text-decoration: none; }
   .links a::after { content: " (" attr(href) ")"; font-size: 9pt; color: var(--grey); word-break: break-all; }
   .summary { break-after: page; }
+  .print-only { display: block; }
+  .credit { border-top: 1px solid var(--line); padding-top: 8px; font-size: 9pt; color: var(--grey); }
+  .about-rmat { break-before: page; }
 }
 
 </style>
@@ -155,7 +175,7 @@ details.checklist[open] summary::before { content: "▾"; }
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">✓</span>
         <div>
-          <div class="brand-name">CyberCheck</div>
+          <div class="brand-name">CyberCheck <span class="by">by <a href="https://www.ramatechnologies.com.au/?utm_source=cybercheck&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">RAMA Technologies</a></span></div>
           <div class="brand-tag">Free cyber security self-check for Australian businesses</div>
         </div>
       </div>
@@ -180,7 +200,9 @@ details.checklist[open] summary::before { content: "▾"; }
       <p>Need help now? Australian Cyber Security Hotline <a href="tel:1300292371">1300 CYBER1 (1300 292 371)</a>, 24/7 ·
         <a href="https://www.cyber.gov.au/guidance/help-during-a-cybercrime" target="_blank" rel="noopener noreferrer">Report a cybercrime (ReportCyber)</a> ·
         <a href="https://www.scamwatch.gov.au" target="_blank" rel="noopener noreferrer">Scamwatch</a></p>
-      <p class="small">© 2026 Remote and Mobile Applications Technologies Pty Ltd. Free and open source under the
+      <p class="maker"><strong>CyberCheck is a free tool from <a href="https://www.ramatechnologies.com.au/?utm_source=cybercheck&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">RAMA Technologies</a>.</strong>
+        RAMA Technologies does not provide cyber security services, and nothing in CyberCheck is for sale.</p>
+      <p class="small">© 2026 Remote and Mobile Applications Technologies Pty Ltd (RAMA Technologies). Free and open source under the
         <a href="https://github.com/AAFSAI/CyberCheck/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPL-3.0</a>. <a href="https://github.com/AAFSAI/CyberCheck" target="_blank" rel="noopener noreferrer">Source code</a>.
         Links last checked <span id="checked-date">14 December 2026</span>. Version <span id="app-version"></span>.</p>
     </div>
@@ -1103,6 +1125,76 @@ window.CC.TOOLS = [
 
 </script>
   <script>
+/* data/rmat.js */
+/*
+ * CyberCheck: who built it, and RMAT's other services.
+ * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Kept as data so the wording can change without touching app code.
+ * Rules (owner direction, 14 December 2026):
+ *  - CyberCheck stays free with no paywall, sign-up or data capture.
+ *  - Say plainly that RMAT does NOT provide cyber security services.
+ *  - Mentions of RMAT's other services are clearly labelled "From RAMA
+ *    Technologies", sit beside relevant steps only, and never replace or
+ *    delay the free guidance. At most one per checklist.
+ *  - Service descriptions come from ramatechnologies.com.au (checked
+ *    14 December 2026). rDBA wording is drafted for owner confirmation.
+ */
+window.CC = window.CC || {};
+
+(function () {
+  var SITE = "https://www.ramatechnologies.com.au/";
+  var REF = "?utm_source=cybercheck&utm_medium=referral";
+
+  window.CC.RMAT = {
+    shortName: "RAMA Technologies",
+    legalName: "Remote and Mobile Applications Technologies Pty Ltd",
+    tagline: "We build intelligent systems, and the discipline to run them.",
+    site: SITE + REF,
+    siteLabel: "ramatechnologies.com.au",
+    email: "info@ramatechnologies.com.au",
+
+    whyWeBuiltIt: "We built CyberCheck because AI-driven attacks now hit Australian small businesses every day, and the free help that exists is scattered. We give it away so every business can make a start.",
+
+    notCyber: "RAMA Technologies does not provide cyber security services, and nothing in CyberCheck is for sale. For hands-on cyber help, use the free government services listed here or a qualified cyber security provider.",
+
+    // Services, from ramatechnologies.com.au (14 December 2026), plus rDBA.
+    services: [
+      { id: "rdba", name: "rDBA: remote database administration",
+        text: "We look after business databases remotely: monitoring, patching, backups and tested restores, so your data is there when you need it.",
+        draft: true },
+      { id: "appdev", name: "Application development",
+        text: "Web, mobile and enterprise applications, from new builds to modernising older systems." },
+      { id: "aidev", name: "AI development",
+        text: "Custom AI models and agentic systems built into real business workflows." },
+      { id: "aigov", name: "AI governance",
+        text: "Risk frameworks, model assurance and regulatory readiness for AI." },
+      { id: "fingov", name: "Financial governance",
+        text: "Budget control, risk and controls, and technology cost optimisation." },
+      { id: "pm", name: "Project and change management",
+        text: "Program leadership, delivery and adoption support for new systems." }
+    ],
+
+    // Contextual notes shown beside a related checklist step.
+    // key = checklist item id; service = id above.
+    hooks: {
+      "q-backup": { service: "rdba",
+        text: "Running a business database (for example accounting, CRM or a line-of-business system on SQL Server, Oracle, MySQL or PostgreSQL)? Backups and restore tests for databases need extra care. Our rDBA service does this remotely." },
+      "e8-bk-1": { service: "rdba",
+        text: "Database backups need regular restore tests too. Our rDBA service monitors, patches and tests restores for business databases." },
+      "c-backup": { service: "rdba",
+        text: "If your business data also sits in a database outside Microsoft 365 or Google, our rDBA service can look after its backups and patching." },
+      "w-updates": { service: "appdev",
+        text: "Website or app built on an older platform that's hard to keep updated? Our application development team modernises older systems." },
+      "s-ai-use": { service: "aigov",
+        text: "Rolling out AI tools across the business? Our AI governance practice helps set the rules, risk controls and evidence." }
+    }
+  };
+})();
+
+</script>
+  <script>
 /* assets/app.js */
 /*
  * CyberCheck: wizard app.
@@ -1115,9 +1207,10 @@ window.CC.TOOLS = [
 (function () {
   "use strict";
 
-  var VERSION = "0.2.0";
+  var VERSION = "0.3.0";
   var STORE_KEY = "cybercheck.v1";
   var CC = window.CC;
+  var R = CC.RMAT;
   var app = document.getElementById("app");
   var embedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
   document.getElementById("app-version").textContent = VERSION;
@@ -1229,6 +1322,13 @@ window.CC.TOOLS = [
           resume ? el("button", { class: "btn", onclick: function () { state.screen = "plan"; save(); route(); } }, ["Go to my saved plan"]) : null
         ]),
         el("p", { class: "small muted", text: "CyberCheck does not scan or test your systems. It is general guidance, not a certified assessment." })
+      ]),
+      el("section", { class: "card maker-card" }, [
+        el("div", { class: "maker-head" }, [
+          el("div", { class: "maker-badge", "aria-hidden": "true", text: "RT" }),
+          el("div", {}, [el("div", { class: "eyebrow", text: "Free from " + R.shortName }), el("p", { class: "maker-line", text: R.whyWeBuiltIt })])
+        ]),
+        el("p", { class: "small muted", text: R.notCyber })
       ])
     ]);
     focusMain();
@@ -1364,8 +1464,54 @@ window.CC.TOOLS = [
         el("p", { class: "why" }, [el("strong", { text: "Why: " }), it.why]),
         el("p", { class: "how" }, [el("strong", { text: "How: " }), howFor(it)]),
         el("div", { class: "meta" }, meta),
-        links.length ? el("ul", { class: "links" }, links.map(function (a) { return el("li", {}, [a]); })) : null
+        links.length ? el("ul", { class: "links" }, links.map(function (a) { return el("li", {}, [a]); })) : null,
+        hookNode(it.id)
       ])
+    ]);
+  }
+
+  // A clearly labelled note about a related RMAT service (never a cyber service).
+  // Only the first matching step in each checklist shows one.
+  var hooksShown = { __done: {} };
+  function hookNode(itemId) {
+    var h = R.hooks[itemId];
+    if (!h || hooksShown.__done[itemId] === false) return null;
+    var svc = R.services.filter(function (x) { return x.id === h.service; })[0];
+    if (!svc) return null;
+    return el("aside", { class: "hook no-print" }, [
+      el("span", { class: "hook-label", text: "From " + R.shortName }),
+      el("span", { text: " " + h.text + " " }),
+      el("a", { href: R.site, target: "_blank", rel: "noopener noreferrer" }, ["Learn about " + svc.name.split(":")[0]])
+    ]);
+  }
+  function pickHooks(shown) {
+    // allow at most one hook per checklist
+    var allowed = {};
+    shown.forEach(function (x) {
+      var first = x.items.filter(function (it) { return R.hooks[it.id]; })[0];
+      x.items.forEach(function (it) { if (R.hooks[it.id]) allowed[it.id] = first && first.id === it.id; });
+    });
+    hooksShown = { __done: allowed };
+  }
+
+  function aboutRmat() {
+    return el("section", { class: "card about-rmat", id: "about" }, [
+      el("div", { class: "maker-head" }, [
+        el("div", { class: "maker-badge", "aria-hidden": "true", text: "RT" }),
+        el("div", {}, [
+          el("div", { class: "eyebrow", text: "Who made CyberCheck" }),
+          el("h2", { text: R.shortName }),
+          el("p", { class: "maker-line", text: R.tagline })
+        ])
+      ]),
+      el("p", { text: R.whyWeBuiltIt }),
+      el("div", { class: "callout" }, [el("strong", { text: "Please note: " }), R.notCyber]),
+      el("h3", { text: "What we do" }),
+      el("ul", { class: "services" }, R.services.map(function (svc) {
+        return el("li", {}, [el("strong", { text: svc.name }), el("span", { text: svc.text })]);
+      })),
+      el("p", {}, ["Find out more at ", el("a", { href: R.site, target: "_blank", rel: "noopener noreferrer" }, [R.siteLabel]),
+        " or email ", el("span", { class: "nowrap", text: R.email }), "."])
     ]);
   }
 
@@ -1476,6 +1622,7 @@ window.CC.TOOLS = [
       e8Table(p)
     ]);
 
+    pickHooks(shown);
     var lists = shown.map(function (x, i) {
       var s = statusOf(x.items);
       var d = el("details", { class: "card checklist", id: "cl-" + x.cl.id, open: first ? (i === 0) : !!openIds["cl-" + x.cl.id] }, [
@@ -1494,7 +1641,8 @@ window.CC.TOOLS = [
       el("button", { class: "btn", onclick: function () { state.showAll = !state.showAll; save(); showPlan(true); } }, [state.showAll ? "Hide them" : "Show them"])
     ]) : null;
 
-    render([a.incident === "yes" ? urgentPanel() : null, header, summary, progress].concat(lists, [more, toolDirectory()]));
+    var credit = el("p", { class: "print-only credit", text: "Prepared with CyberCheck, a free self-check tool from " + R.shortName + " (" + R.legalName + "), " + R.siteLabel + ". " + R.notCyber });
+    render([a.incident === "yes" ? urgentPanel() : null, header, summary, progress].concat(lists, [more, toolDirectory(), aboutRmat(), credit]));
     if (keepScroll) window.scrollTo(0, y); else focusMain();
   }
 

@@ -9,7 +9,7 @@ CyberCheck asks about 15 short questions, works out how comfortable you are with
 | Field | Value |
 |---|---|
 | Document ID | RMAT-CYB-UM-001 (proposed) |
-| Version | 0.2 · December 2026 |
+| Version | 0.3 · December 2026 |
 | Date | 14 December 2026 |
 | Status | Phase 1 first working version; links checked against cyber.gov.au, business.gov.au and vendor pages as at 14 December 2026 |
 | Owner | RMAT |
@@ -112,12 +112,19 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 | `tools/check-links.mjs` | Link checker |
 | `tools/build-single-file.mjs` | Builds `dist/cybercheck.html`, the one-file version for sharing |
 | `docs/SHARING.md` | How to give CyberCheck to business users |
+| `data/rmat.js` | RMAT branding text, services list and the "From RAMA Technologies" notes |
 
 **Level:** five "about you" questions each score one point for **Yes**. 0 to 1 is Starter, 2 to 3 is Confident, 4 to 5 is Technical.
 
 **Plan:** each checklist and item can have a `when` rule (for example "uses Microsoft 365") and a `levels` list. The owner summary picks the five highest-priority unticked steps, at most two from any one checklist.
 
 **Progress:** each checklist and each Essential Eight strategy shows **Not started**, **In progress** or **Done**, based on the ticks. This is self-reported and never shown as a maturity level.
+
+### Who makes it, and what RMAT does not do
+
+CyberCheck is a free tool from RAMA Technologies (Remote and Mobile Applications Technologies Pty Ltd). The page says plainly that **RAMA Technologies does not provide cyber security services** and that nothing in CyberCheck is for sale. It credits RMAT in the header, on the welcome screen, in an "About RAMA Technologies" section at the end of every plan, and on printed plans.
+
+A few steps carry a short, clearly labelled **From RAMA Technologies** note about a related RMAT service (for example rDBA beside database backup steps). Rules: at most one per checklist, never on screen in place of the free guidance, never printed with the steps. Wording and the services list live in `data/rmat.js`. Links to the RMAT website carry `utm_source=cybercheck` so RMAT can see visits that came from the tool; CyberCheck itself still sends no data anywhere.
 
 ## 6. Keeping it current
 
@@ -137,10 +144,11 @@ Checklists and links are plain data files, so you can suggest changes without to
 
 | Version | Date | Author | Summary |
 |---|---|---|---|
+| 0.3 | 14 December 2026 | RMAT | Stronger RAMA Technologies presence: header credit, welcome panel, About section, print credit; clear statement that RMAT does not provide cyber security services; labelled notes for rDBA and other RMAT services |
 | 0.2 | 14 December 2026 | RMAT | Added the single-file version (`dist/cybercheck.html`) and plain-English sharing guide for non-technical users |
 | 0.1 | 14 December 2026 | RMAT | First working version of the Phase 1 wizard: level questions, nine checklists, Essential Eight progress, tool directory, print and calendar reminder |
 
 ---
 
 © 2026 Remote and Mobile Applications Technologies Pty Ltd. Released under the GNU AGPL-3.0.
-CyberCheck — Version 0.2
+CyberCheck — Version 0.3
