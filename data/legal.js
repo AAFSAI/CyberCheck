@@ -3,16 +3,18 @@
  * Copyright (C) 2026 Remote and Mobile Applications Technologies Pty Ltd
  * SPDX-License-Identifier: AGPL-3.0-only
  *
- * Text of RMAT-CYB-TC-001 Part A (version 0.4) and RMAT-CYB-PN-001 (version 0.1).
+ * Text of RMAT-CYB-TC-001 Part A (version 0.5) and RMAT-CYB-PN-001 (version 0.1).
  * Change the wording here only from an approved version of those documents.
  * Raising termsVersion asks every user to accept the terms again (clause 21).
  */
 window.CC = window.CC || {};
 window.CC.LEGAL = {
  "termsId": "RMAT-CYB-TC-001",
- "termsVersion": "0.4",
+ "termsVersion": "0.5",
  "termsDate": "14 December 2026",
  "termsStatus": "Draft for solicitor approval",
+ "important": "IMPORTANT: CyberGuidePost is a free guide. To the maximum extent permitted by law, RAMA Technologies has no liability of any kind arising from your use of it or reliance on it. Clauses 15 to 17 explain how this works with your rights under Australian law.",
+ "noLiability": "CyberGuidePost is a free guide, and RAMA Technologies has no liability for its use, to the maximum extent permitted by law.",
  "terms": [
   {
    "group": "Acceptance and scope",
@@ -125,11 +127,11 @@ window.CC.LEGAL = {
      ]
     },
     {
-     "title": "17. Loss exclusions and aggregate cap",
+     "title": "17. No liability, exclusions and aggregate cap",
      "paras": [
       "Subject to clauses 15 and 16 and only where lawful, we exclude loss to the extent caused by unverified or inaccurate user information, use outside CyberGuidePost's stated purpose, unauthorised conduct, independent third-party acts or omissions, or your selection, configuration or implementation decisions.",
       "On the same basis, we exclude indirect or consequential loss and loss of profit, revenue, opportunity, goodwill or anticipated savings, and business interruption. Cyber incident losses, including fraud or ransom, outage, data loss or disclosure, forensic investigation, restoration, regulatory costs or penalties and third-party claims, are excluded only to the extent captured by these exclusions and lawfully excludable.",
-      "For remaining liability that can lawfully be capped, our total aggregate liability to you arising out of or relating to CyberGuidePost is capped at AUD 10 across all claims, including claims in contract, tort (including negligence) or otherwise. This cap does not reduce remedies under clause 15 or 16 and does not apply to our fraud, wilful misconduct or death or personal injury caused by our negligence."
+      "To the maximum extent permitted by law, we have no liability to you or anyone else arising out of or relating to CyberGuidePost, however caused, including by negligence. If any liability cannot lawfully be excluded but can lawfully be capped, our total aggregate liability to you arising out of or relating to CyberGuidePost is capped at AUD 10 across all claims, including claims in contract, tort (including negligence) or otherwise. This cap does not reduce remedies under clause 15 or 16 and does not apply to our fraud, wilful misconduct or death or personal injury caused by our negligence."
      ]
     }
    ]

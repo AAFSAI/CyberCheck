@@ -150,7 +150,7 @@ Checklists and links are plain data files, so you can suggest changes without to
 
 | Version | Date | Author | Summary |
 |---|---|---|---|
-| 1.2 | 14 December 2026 | RMAT | Terms of Use acceptance checkbox (Start stays disabled until ticked; acceptance saved on the device and asked again when the terms version changes), in-app Terms of Use v0.4 and Privacy Notice v0.1, Part B footer, printed report notice and footer |
+| 1.2 | 14 December 2026 | RMAT | Terms of Use acceptance checkbox (Start stays disabled until ticked; acceptance saved on the device and asked again when the terms version changes), in-app Terms of Use v0.5 (free guide, no liability to the extent the law allows) and Privacy Notice v0.1, Part B footer, printed report notice and footer |
 | 1.1 | 14 December 2026 | RMAT | Product renamed from CyberCheck to CyberGuidePost (owner decision); single file is now `dist/cyberguidepost.html`; saved progress carries over |
 | 1.0.1 | 14 December 2026 | RMAT | rDBA mentions switched off until the product is ready (text kept in `data/rmat.js`) |
 | 1.0 | 14 December 2026 | RMAT | Release for launch: all 41 links verified, accessibility fixes (contrast), data validator, weekly automatic link check, favicon, launch checklist |

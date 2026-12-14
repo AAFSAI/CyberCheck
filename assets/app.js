@@ -179,7 +179,7 @@
       startBtn.disabled = !e.target.checked; if (planBtn) planBtn.disabled = !e.target.checked;
     } });
     return el("div", { class: "terms-block" }, [
-      el("p", { class: "notice", text: "CyberGuidePost is a facilitation and planning tool. It does not assess, test, certify, monitor or secure your systems. Outputs reflect your own unverified answers. Do not rely on them as evidence of cybersecurity protection, control effectiveness or compliance. RAMA Technologies does not provide cybersecurity services." }),
+      el("p", { class: "notice", text: "CyberGuidePost is a facilitation and planning tool. It does not assess, test, certify, monitor or secure your systems. Outputs reflect your own unverified answers. Do not rely on them as evidence of cybersecurity protection, control effectiveness or compliance. RAMA Technologies does not provide cybersecurity services. " + L.noLiability }),
       acc
         ? el("p", { class: "small accepted" }, ["You accepted the Terms of Use (version " + acc.terms + ") on " + niceDate(acc.at) + "."])
         : el("label", { class: "accept", for: "accept-terms" }, [box, el("span", { text: " I have read and agree to the Terms of Use and acknowledge the limitations of CyberGuidePost." })]),
@@ -204,6 +204,7 @@
       nodes.push(el("div", { class: "eyebrow", text: L.termsId + " · Version " + L.termsVersion + " · " + L.termsDate }));
       nodes.push(el("h1", { text: "Terms of Use, Disclaimer and Limitation of Liability" }));
       nodes.push(el("p", { class: "lead", text: "Remote and Mobile Applications Technologies Pty Ltd (RAMA Technologies). CyberGuidePost is free of charge." }));
+      nodes.push(el("p", { class: "important" }, [el("strong", { text: L.important })]));
       L.terms.forEach(function (g) {
         nodes.push(el("h2", { text: g.group }));
         g.clauses.forEach(function (c) {
