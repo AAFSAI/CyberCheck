@@ -35,7 +35,9 @@ window.CC = window.CC || {};
 
     // Services, from ramatechnologies.com.au (14 December 2026), plus rDBA.
     services: [
-      { id: "rdba", name: "rDBA: encrypted data storage",
+      // rDBA is on hold (owner, 14 December 2026: "not ready yet").
+      // Set enabled: true to show it and its three notes below again.
+      { id: "rdba", name: "rDBA: encrypted data storage", enabled: false,
         text: "Cyber-encrypted data storage built on our Resonance-Based Storage Architecture (RBSA)." },
       { id: "appdev", name: "Application development",
         text: "Web, mobile and enterprise applications, from new builds to modernising older systems." },
@@ -50,7 +52,8 @@ window.CC = window.CC || {};
     ],
 
     // Contextual notes shown beside a related checklist step.
-    // key = checklist item id; service = id above.
+    // key = checklist item id; service = id above. Notes for a service with
+    // enabled: false are kept here but not shown.
     hooks: {
       "q-backup": { service: "rdba",
         text: "Deciding where to keep your most important business data? rDBA is our cyber-encrypted storage, built on our Resonance-Based Storage Architecture." },

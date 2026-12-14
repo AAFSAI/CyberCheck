@@ -9,10 +9,15 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
   var STORE_KEY = "cybercheck.v1";
   var CC = window.CC;
   var R = CC.RMAT;
+  // Services switched off in data/rmat.js (enabled: false) are hidden, with their notes.
+  R.services = R.services.filter(function (x) { return x.enabled !== false; });
+  Object.keys(R.hooks).forEach(function (k) {
+    if (!R.services.some(function (x) { return x.id === R.hooks[k].service; })) delete R.hooks[k];
+  });
   var app = document.getElementById("app");
   var embedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
   document.getElementById("app-version").textContent = VERSION;

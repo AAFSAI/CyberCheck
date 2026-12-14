@@ -127,7 +127,7 @@ The page sets a strict Content Security Policy: no third-party scripts, fonts, a
 
 CyberCheck is a free tool from RAMA Technologies (Remote and Mobile Applications Technologies Pty Ltd). The page says plainly that **RAMA Technologies does not provide cyber security services** and that nothing in CyberCheck is for sale. It credits RMAT in the header, on the welcome screen, in an "About RAMA Technologies" section at the end of every plan, and on printed plans.
 
-A few steps carry a short, clearly labelled **From RAMA Technologies** note about a related RMAT service (for example rDBA, RMAT's cyber-encrypted storage, beside backup steps). Rules: at most one per checklist, never on screen in place of the free guidance, never printed with the steps. Wording and the services list live in `data/rmat.js`. Links to the RMAT website carry `utm_source=cybercheck` so RMAT can see visits that came from the tool; CyberCheck itself still sends no data anywhere.
+A few steps carry a short, clearly labelled **From RAMA Technologies** note about a related RMAT service (for example application development beside the website-updates step). Rules: at most one per checklist, never on screen in place of the free guidance, never printed with the steps. Wording and the services list live in `data/rmat.js`. A service can be switched off with `enabled: false`, which also hides its notes; rDBA is switched off until it is ready. Links to the RMAT website carry `utm_source=cybercheck` so RMAT can see visits that came from the tool; CyberCheck itself still sends no data anywhere.
 
 ## 6. Keeping it current
 
@@ -147,6 +147,7 @@ Checklists and links are plain data files, so you can suggest changes without to
 
 | Version | Date | Author | Summary |
 |---|---|---|---|
+| 1.0.1 | 14 December 2026 | RMAT | rDBA mentions switched off until the product is ready (text kept in `data/rmat.js`) |
 | 1.0 | 14 December 2026 | RMAT | Release for launch: all 41 links verified, accessibility fixes (contrast), data validator, weekly automatic link check, favicon, launch checklist |
 | 0.3 | 14 December 2026 | RMAT | Stronger RAMA Technologies presence: header credit, welcome panel, About section, print credit; clear statement that RMAT does not provide cyber security services; labelled notes for rDBA and other RMAT services |
 | 0.2 | 14 December 2026 | RMAT | Added the single-file version (`dist/cybercheck.html`) and plain-English sharing guide for non-technical users |
